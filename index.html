@@ -338,6 +338,13 @@ main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 .ds b{justify-content:flex-start}
 /* Was tun, wenn: Zeilen in jedem Kasten eng beieinander, nicht über die Höhe verteilt */
 .q{align-content:start}
+/* 18.12. Endkontrolle */
+.scr .sleep{position:absolute;inset:0;background:linear-gradient(#9aa2ab,#7f8892);border-radius:inherit}
+.scr .onest{font-size:clamp(16px,3vw,24px);margin-top:10%}
+.legal a{display:inline-block;padding:12px 8px;margin:-12px -8px}
+.success small a{display:inline-block;padding:10px 4px;margin:-10px -4px}
+:root[data-theme=dark] .success{border-color:color-mix(in srgb,var(--c) 55%,#fff)}
+:root[data-theme=dark] .success .ok{background:var(--c);color:#fff;border-color:color-mix(in srgb,var(--c) 55%,#fff)}
 </style>
 </head>
 <body>
@@ -363,7 +370,7 @@ de:{helpHome:"Hat etwas nicht geklappt?",multi:"Nur bei mehreren Touren",devLab:
  after:'Danach zeigt das Gerät',callBtn:'Disposition anrufen',help:'Hat es nicht geklappt?',helpLink:'Was tun, wenn …?',
  objLic:['Führerschein','Fahrer'],objTag:['Anhänger','Begleitung'],
  tasks:{login:['Als Fahrer anmelden','Bei Fahrzeugübernahme bzw. zu Wochenbeginn'],start:['Arbeit beginnen','Vor der ersten Tour und nach jeder Pause'],pause:['Pause','Zwischen Touren am selben Tag'],end:['Arbeit beenden','Nach der letzten Tour des Tages'],status:['Läuft meine Zeit?','Status am Gerät prüfen'],fehler:['Häufige Fehler','So passiert es nicht'],faq:['Was tun, wenn …?','Fahrzeug gewechselt, Stempeln vergessen, Gerät liest nicht']},
- s:{scroll:(x,gl)=>[`Mit <kbd>◀</kbd> <kbd>▶</kbd> blättern, bis <kbd>${x}</kbd> erscheint.`,`Mit den Pfeilen links und rechts blättern, bis ${cap(x)} erscheint.`],
+ s:{scroll:(x,gl)=>[`Auf das Display tippen. Dann mit <kbd>◀</kbd> <kbd>▶</kbd> blättern, bis <kbd>${x}</kbd> erscheint.`,`Tippen Sie auf das Display. Blättern Sie dann mit den Pfeilen links und rechts, bis ${cap(x)} erscheint.`],
   center:['Die <b>Mitte</b> des Bildschirms antippen.','Die Mitte des Bildschirms antippen.'],
   press:(s,n)=>[`Die Taste <kbd>${s}</kbd> antippen.`,`Die Taste ${n} antippen.`],
   lic:['<b>Führerschein</b> an das Lesegerät rechts halten.','Halten Sie Ihren Führerschein an das Lesegerät rechts.'],
@@ -371,7 +378,7 @@ de:{helpHome:"Hat etwas nicht geklappt?",multi:"Nur bei mehreren Touren",devLab:
   shows:x=>[`Geschafft, wenn das Gerät <kbd>${x}</kbd> zeigt.`,`Geschafft, wenn das Gerät ${cap(x)} zeigt.`],
   stat:['<kbd>MEIN STATUS</kbd> antippen.','Mein Status antippen.'],
   stat2:['Das Gerät zeigt Ihren Status.','Das Gerät zeigt Ihren Status. Arbeit heißt: Zeit läuft. Pause heißt: Pause läuft. Freizeit heißt: Feierabend.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd>',menuAz:'<kbd>ARBEITSZEITEN</kbd>',btns:'die Tasten <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> und <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd>',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> oder <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd>',menuAz:'<kbd>ARBEITSZEITEN</kbd>',btns:'die Tasten <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> und <kbd>MEIN STATUS</kbd>',scan:'die Aufforderung, Ihre ID zu scannen',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> oder <kbd>FREIZEIT</kbd>'},
  noTick:'Diese Meldung erscheint nicht?',
  err:[{no:'Beginnen vergessen',yes:'Vor der ersten Tour immer <kbd>▶</kbd> Beginnen.',why:'Ohne Beginnen wird keine Arbeitszeit erfasst.',say:'Fehler: Beginnen vergessen. Richtig: Vor der ersten Tour immer Beginnen. Ohne Beginnen wird keine Arbeitszeit erfasst.'},
   {no:'Beenden vergessen',yes:'Nach der letzten Tour immer <kbd>■</kbd> Beenden.',why:'Sonst läuft die Zeit über Nacht weiter.',say:'Fehler: Beenden vergessen. Richtig: Nach der letzten Tour immer Beenden. Sonst läuft die Zeit über Nacht weiter.'},
@@ -392,7 +399,7 @@ en:{helpHome:"Something went wrong?",multi:"Only with several trips",devLab:"You
  after:'Then the device shows',callBtn:'Call dispatch',help:'Didn’t work?',helpLink:'What to do if …?',
  objLic:['Driving licence','Drivers'],objTag:['Tag','Escorts'],
  tasks:{login:['Sign in as driver','When taking over a vehicle and at the start of the week'],start:['Start work','Before the first trip and after every break'],pause:['Break','Between trips on the same day'],end:['End work','After the last trip of the day'],status:['Is my time running?','Check your status on the device'],fehler:['Common mistakes','How to avoid them'],faq:['What to do if …?','Changed vehicle, forgot to clock, device does not read']},
- s:{scroll:(x,gl)=>[`Scroll with <kbd>◀</kbd> <kbd>▶</kbd> until <kbd>${x}</kbd> appears.`,`Scroll with the left and right arrows until ${gl||x} appears.`],
+ s:{scroll:(x,gl)=>[`Tap the display. Then scroll with <kbd>◀</kbd> <kbd>▶</kbd> until <kbd>${x}</kbd> appears.`,`Tap the display. Then scroll with the left and right arrows until ${gl||x} appears.`],
   center:['Tap the <b>middle</b> of the screen.','Tap the middle of the screen.'],
   press:(s,n)=>[`Tap the <kbd>${s}</kbd> button.`,`Tap the ${n} button.`],
   lic:['Hold your <b>driving licence</b> against the reader on the right.','Hold your driving licence against the reader on the right.'],
@@ -400,7 +407,7 @@ en:{helpHome:"Something went wrong?",multi:"Only with several trips",devLab:"You
   shows:(x,gl)=>[`Done when the device shows <kbd>${x}</kbd>.`,`Done when the device shows ${gl||x}.`],
   stat:['Tap <kbd>MEIN STATUS</kbd>.','Tap My status.'],
   stat2:['The device shows your status.','The device shows your status. Arbeit means: time is running. Pause means: break is running. Freizeit means: finished for the day.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd> (driver)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (working times)',btns:'the buttons <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> and <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (please scan your ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> or <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (driver)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (working times)',btns:'the buttons <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> and <kbd>MEIN STATUS</kbd>',scan:'a request to scan your ID',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> or <kbd>FREIZEIT</kbd>'},
  noTick:'This message does not appear?',
  err:[{no:'Forgot to start',yes:'Before the first trip, always <kbd>▶</kbd> Start.',why:'Without Start, no working time is recorded.',say:'Mistake: forgot to start. Right: before the first trip, always press Start. Without Start, no working time is recorded.'},
   {no:'Forgot to end',yes:'After the last trip, always <kbd>■</kbd> End.',why:'Otherwise the time keeps running overnight.',say:'Mistake: forgot to end. Right: after the last trip, always press End. Otherwise the time keeps running overnight.'},
@@ -421,7 +428,7 @@ pl:{helpHome:"Coś nie wyszło?",multi:"Tylko przy kilku kursach",devLab:"Twoje 
  after:'Potem na ekranie pojawi się',callTxt:'Zadzwoń do dyspozytora:',help:'Nie udało się?',helpLink:'Co zrobić, gdy …?',auto:'Odtwórz automatycznie',stopAuto:'Zatrzymaj',
  objLic:['Prawo jazdy','Kierowcy'],objTag:['Brelok','Opiekunowie'],
  tasks:{login:['Zaloguj się jako kierowca','Przy odbiorze pojazdu i na początku tygodnia'],start:['Rozpocznij pracę','Przed pierwszym kursem i po każdej przerwie'],pause:['Przerwa','Między kursami tego samego dnia'],end:['Zakończ pracę','Po ostatnim kursie dnia'],status:['Czy mój czas pracy jest liczony?','Sprawdź status na urządzeniu'],fehler:['Częste błędy','Jak ich uniknąć'],faq:['Co zrobić, gdy …?','Zmiana pojazdu, zapomniana rejestracja czasu, urządzenie nie czyta']},
- s:{scroll:(x,gl)=>[`Przewijaj <kbd>◀</kbd> <kbd>▶</kbd>, aż pojawi się <kbd>${x}</kbd>.`,`Przewijaj strzałkami w lewo i w prawo, aż pojawi się menu ${gl||x}.`],
+ s:{scroll:(x,gl)=>[`Dotknij wyświetlacza. Potem przewijaj <kbd>◀</kbd> <kbd>▶</kbd>, aż pojawi się <kbd>${x}</kbd>.`,`Dotknij wyświetlacza. Potem przewijaj strzałkami w lewo i w prawo, aż pojawi się menu ${gl||x}.`],
   center:['Dotknij <b>środka</b> ekranu.','Dotknij środka ekranu.'],
   press:(s,n)=>[`Dotknij przycisku <kbd>${s}</kbd>.`,`Dotknij przycisku ${n}.`],
   lic:['Przyłóż <b>prawo jazdy</b> do czytnika po prawej.','Przyłóż prawo jazdy do czytnika po prawej.'],
@@ -429,7 +436,7 @@ pl:{helpHome:"Coś nie wyszło?",multi:"Tylko przy kilku kursach",devLab:"Twoje 
   shows:(x,gl)=>[`Gotowe, gdy na ekranie pojawi się <kbd>${x}</kbd>.`,`Gotowe, gdy na ekranie pojawi się: ${gl||x}.`],
   stat:['Dotknij <kbd>MEIN STATUS</kbd>.','Dotknij przycisku Mój status.'],
   stat2:['Urządzenie pokazuje twój status.','Urządzenie pokazuje twój status: czas pracy jest liczony, przerwa albo koniec pracy.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd> (kierowca)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (czas pracy)',btns:'przyciski <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> i <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (proszę zeskanować identyfikator)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> lub <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (kierowca)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (czas pracy)',btns:'przyciski <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> i <kbd>MEIN STATUS</kbd>',scan:'prośba o zeskanowanie identyfikatora',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> lub <kbd>FREIZEIT</kbd>'},
  noTick:'Ten komunikat się nie pojawia?',
  err:[{no:'Zapomniano rozpocząć',yes:'Przed pierwszym kursem zawsze <kbd>▶</kbd> Rozpocznij.',why:'Bez rozpoczęcia czas pracy nie jest rejestrowany.',say:'Błąd: zapomniano rozpocząć. Dobrze: przed pierwszym kursem zawsze naciśnij Rozpocznij. Bez tego czas pracy nie jest rejestrowany.'},
   {no:'Zapomniano zakończyć',yes:'Po ostatnim kursie zawsze <kbd>■</kbd> Zakończ.',why:'Inaczej czas pracy liczy się dalej przez całą noc.',say:'Błąd: zapomniano zakończyć. Dobrze: po ostatnim kursie zawsze naciśnij Zakończ. Inaczej czas pracy liczy się dalej przez całą noc.'},
@@ -450,7 +457,7 @@ ru:{helpHome:"Что-то не получилось?",multi:"Только есл
  after:'Потом на экране появится',callTxt:'Позвоните диспетчеру:',help:'Не получилось?',helpLink:'Что делать, если …?',auto:'Автовоспроизведение',stopAuto:'Остановить',
  objLic:['Водительские права','Водители'],objTag:['Брелок','Сопровождающие'],
  tasks:{login:['Зарегистрироваться как водитель','При получении автомобиля и в начале недели'],start:['Начать работу','Перед первой поездкой и после каждого перерыва'],pause:['Перерыв','Между поездками в тот же день'],end:['Закончить работу','После последней поездки дня'],status:['Идёт ли рабочее время?','Проверить статус на устройстве'],fehler:['Частые ошибки','Как их избежать'],faq:['Что делать, если …?','Смена автомобиля, забыли отметиться, устройство не считывает']},
- s:{scroll:(x,gl)=>[`Листайте кнопками <kbd>◀</kbd> <kbd>▶</kbd>, пока не появится <kbd>${x}</kbd>.`,`Листайте стрелками влево и вправо, пока не появится пункт ${gl||x}.`],
+ s:{scroll:(x,gl)=>[`Нажмите на экран. Потом листайте кнопками <kbd>◀</kbd> <kbd>▶</kbd>, пока не появится <kbd>${x}</kbd>.`,`Нажмите на экран. Потом листайте стрелками влево и вправо, пока не появится пункт ${gl||x}.`],
   center:['Нажмите на <b>середину</b> экрана.','Нажмите на середину экрана.'],
   press:(s,n)=>[`Нажмите кнопку <kbd>${s}</kbd>.`,`Нажмите кнопку ${n}.`],
   lic:['Приложите <b>водительские права</b> к считывателю справа.','Приложите водительские права к считывателю справа.'],
@@ -458,7 +465,7 @@ ru:{helpHome:"Что-то не получилось?",multi:"Только есл
   shows:(x,gl)=>[`Готово, когда на экране появится <kbd>${x}</kbd>.`,`Готово, когда на экране появится: ${gl||x}.`],
   stat:['Нажмите <kbd>MEIN STATUS</kbd>.','Нажмите кнопку Мой статус.'],
   stat2:['На экране появится ваш статус.','На экране появится ваш статус: рабочее время идёт, перерыв или конец рабочего дня.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd> (водитель)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (рабочее время)',btns:'кнопки <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> и <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (пожалуйста, отсканируйте ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> или <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (водитель)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (рабочее время)',btns:'кнопки <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> и <kbd>MEIN STATUS</kbd>',scan:'просьба отсканировать ID',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> или <kbd>FREIZEIT</kbd>'},
  noTick:'Сообщение не появилось?',
  err:[{no:'Забыли начать',yes:'Перед первой поездкой всегда <kbd>▶</kbd> Начать.',why:'Без «Начать» рабочее время не записывается.',say:'Ошибка: забыли начать. Правильно: перед первой поездкой всегда нажимайте Начать. Без этого рабочее время не записывается.'},
   {no:'Забыли закончить',yes:'После последней поездки всегда <kbd>■</kbd> Закончить.',why:'Иначе время идёт всю ночь.',say:'Ошибка: забыли закончить. Правильно: после последней поездки всегда нажимайте Закончить. Иначе время идёт всю ночь.'},
@@ -479,7 +486,7 @@ tr:{helpHome:"Bir şey ters mi gitti?",multi:"Sadece birden fazla seferde",devLa
  after:'Sonra ekranda şu görünür',callTxt:'Dispeçeri arayın:',help:'Olmadı mı?',helpLink:'Şu durumda ne yapmalı?',auto:'Otomatik oynat',stopAuto:'Durdur',
  objLic:['Ehliyet','Sürücüler'],objTag:['Çipli anahtarlık','Refakatçiler'],
  tasks:{login:['Sürücü olarak giriş yap','Aracı teslim alırken ve hafta başında'],start:['İşe başla','İlk seferden önce ve her moladan sonra'],pause:['Mola','Aynı gün seferler arasında'],end:['İşi bitir','Günün son seferinden sonra'],status:['Çalışma sürem işliyor mu?','Cihazda durumu kontrol et'],fehler:['Sık yapılan hatalar','Nasıl önlenir'],faq:['Şu durumda ne yapmalı?','Araç değişikliği, kaydetmeyi unutma, cihaz okumuyor']},
- s:{scroll:(x,gl)=>[`<kbd>◀</kbd> <kbd>▶</kbd> ile <kbd>${x}</kbd> görünene kadar kaydırın.`,`Sol ve sağ oklarla ${gl||x} menüsü görünene kadar kaydırın.`],
+ s:{scroll:(x,gl)=>[`Ekrana dokunun. Sonra <kbd>◀</kbd> <kbd>▶</kbd> ile <kbd>${x}</kbd> görünene kadar kaydırın.`,`Ekrana dokunun. Sonra sol ve sağ oklarla ${gl||x} menüsü görünene kadar kaydırın.`],
   center:['Ekranın <b>ortasına</b> dokunun.','Ekranın ortasına dokunun.'],
   press:(s,n)=>[`<kbd>${s}</kbd> tuşuna dokunun.`,`${n} tuşuna dokunun.`],
   lic:['<b>Ehliyetinizi</b> sağdaki okuyucuya tutun.','Ehliyetinizi sağdaki okuyucuya tutun.'],
@@ -487,7 +494,7 @@ tr:{helpHome:"Bir şey ters mi gitti?",multi:"Sadece birden fazla seferde",devLa
   shows:(x,gl)=>[`Cihazda <kbd>${x}</kbd> yazısı görününce tamam.`,`Cihazda ${gl||x} yazısı görününce tamam.`],
   stat:['<kbd>MEIN STATUS</kbd> tuşuna dokunun.','Durumum tuşuna dokunun.'],
   stat2:['Cihaz durumunuzu gösterir.','Cihaz durumunuzu gösterir: çalışma süresi işliyor, mola veya mesai bitti.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd> (sürücü)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (çalışma saatleri)',btns:'<kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> tuşları ve <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (lütfen kimliğinizi okutun)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> veya <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (sürücü)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (çalışma saatleri)',btns:'<kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> tuşları ve <kbd>MEIN STATUS</kbd>',scan:'kimliğinizi okutmanızı isteyen bir mesaj',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> veya <kbd>FREIZEIT</kbd>'},
  noTick:'Bu mesaj görünmüyor mu?',
  err:[{no:'Başlamayı unutmak',yes:'İlk seferden önce her zaman <kbd>▶</kbd> Başla.',why:'Başla olmadan çalışma süresi kaydedilmez.',say:'Hata: başlamayı unutmak. Doğrusu: ilk seferden önce her zaman Başla tuşuna basın. Başla olmadan çalışma süresi kaydedilmez.'},
   {no:'Bitirmeyi unutmak',yes:'Son seferden sonra her zaman <kbd>■</kbd> Bitir.',why:'Yoksa süre bütün gece işlemeye devam eder.',say:'Hata: bitirmeyi unutmak. Doğrusu: son seferden sonra her zaman Bitir tuşuna basın. Yoksa süre bütün gece işlemeye devam eder.'},
@@ -508,7 +515,7 @@ ar:{helpHome:"هل حدثت مشكلة؟",multi:"فقط عند وجود عدة �
  after:'بعد ذلك يظهر على الشاشة',callTxt:'اتصل بمكتب التنسيق:',help:'لم ينجح الأمر؟',helpLink:'ماذا أفعل إذا …؟',auto:'تشغيل تلقائي',stopAuto:'إيقاف',
  objLic:['رخصة القيادة','السائقون'],objTag:['الميدالية الإلكترونية','المرافقون'],
  tasks:{login:['تسجيل الدخول كسائق','عند استلام المركبة وفي بداية الأسبوع'],start:['بدء العمل','قبل الرحلة الأولى وبعد كل استراحة'],pause:['استراحة','بين الرحلات في اليوم نفسه'],end:['إنهاء العمل','بعد آخر رحلة في اليوم'],status:['هل يُحتسب وقتي؟','تحقق من الحالة على الجهاز'],fehler:['أخطاء شائعة','كيف تتجنبها'],faq:['ماذا أفعل إذا …؟','تغيير المركبة، نسيان التسجيل، الجهاز لا يقرأ']},
- s:{scroll:(x,gl)=>[`مرّر باستخدام <kbd>◀</kbd> <kbd>▶</kbd> حتى يظهر <kbd>${x}</kbd>.`,`مرّر بالسهمين يمينًا ويسارًا حتى تظهر قائمة ${gl||x}.`],
+ s:{scroll:(x,gl)=>[`اضغط على الشاشة. ثم مرّر باستخدام <kbd>◀</kbd> <kbd>▶</kbd> حتى يظهر <kbd>${x}</kbd>.`,`اضغط على الشاشة. ثم مرّر بالسهمين يمينًا ويسارًا حتى تظهر قائمة ${gl||x}.`],
   center:['اضغط على <b>وسط</b> الشاشة.','اضغط على وسط الشاشة.'],
   press:(s,n)=>[`اضغط على الزر <kbd>${s}</kbd>.`,`اضغط على زر ${n}.`],
   lic:['ضع <b>رخصة القيادة</b> على القارئ على اليمين.','ضع رخصة القيادة على القارئ على اليمين.'],
@@ -516,7 +523,7 @@ ar:{helpHome:"هل حدثت مشكلة؟",multi:"فقط عند وجود عدة �
   shows:(x,gl)=>[`تمّ عندما يظهر على الشاشة <kbd>${x}</kbd>.`,`تمّ عندما يظهر على الشاشة: ${gl||x}.`],
   stat:['اضغط على <kbd>MEIN STATUS</kbd>.','اضغط على زر حالتي.'],
   stat2:['يعرض الجهاز حالتك.','يعرض الجهاز حالتك: الوقت يُحتسب، أو استراحة، أو انتهاء الدوام.']},
- aft:{menuDrv:'<kbd>FAHRER</kbd> (سائق)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (أوقات العمل)',btns:'الأزرار <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> و<kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (يرجى مسح بطاقتك)',statl:'<kbd>ARBEIT</kbd> أو <kbd>PAUSE</kbd> أو <kbd>FREIZEIT</kbd>'},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (سائق)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (أوقات العمل)',btns:'الأزرار <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> و<kbd>MEIN STATUS</kbd>',scan:'طلب مسح بطاقتك',statl:'<kbd>ARBEIT</kbd> أو <kbd>PAUSE</kbd> أو <kbd>FREIZEIT</kbd>'},
  noTick:'لا تظهر هذه الرسالة؟',
  err:[{no:'نسيان البدء',yes:'قبل الرحلة الأولى دائمًا <kbd>▶</kbd> بدء.',why:'بدون البدء لا يُسجَّل وقت العمل.',say:'خطأ: نسيان البدء. الصحيح: قبل الرحلة الأولى اضغط دائمًا على بدء. بدون ذلك لا يُسجَّل وقت العمل.'},
   {no:'نسيان الإنهاء',yes:'بعد الرحلة الأخيرة دائمًا <kbd>■</kbd> إنهاء.',why:'وإلا يستمر احتساب الوقت طوال الليل.',say:'خطأ: نسيان الإنهاء. الصحيح: بعد الرحلة الأخيرة اضغط دائمًا على إنهاء. وإلا يستمر احتساب الوقت طوال الليل.'},
@@ -547,20 +554,21 @@ const ok=(txt,c)=>({k:'ok',txt,c});
 const BTN={play:['▶','#2f7a4f'],pause:['❚❚','#b5701f'],stop:['■','#a83232']};
 /* flows: each step = text, frames [state, ms, action], aft = what the device shows afterwards */
 const F={
- login:[{t:L=>L.s.scroll('FAHRER',L.g.FAHRER),aft:'menuDrv',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('FAHRER',0),1600]]},
+ login:[{t:L=>L.s.scroll('FAHRER',L.g.FAHRER),aft:'menuDrv',fr:[[{k:'off'},700],[{k:'off'},700,'c'],[menu('···',0),700],[menu('···','r'),500,'r'],[menu('FAHRER',0),1600]]},
   {t:L=>L.s.center,aft:'scan',fr:[[menu('FAHRER',0),700],[menu('FAHRER',0),700,'c'],[scan('← ANMELDEN'),1600]]},
   {t:L=>L.s.lic,objs:'lic',fr:[[scan('← ANMELDEN'),700,'card'],[scan('← ANMELDEN'),1100,'in'],[ok('SIE SIND ANGEMELDET','#2f7a4f'),2200,'beep']],end:'SIE SIND ANGEMELDET'}],
- status:[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
+ status:[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[{k:'off'},700],[{k:'off'},700,'c'],[menu('···',0),700],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
   {t:L=>L.s.center,aft:'btns',fr:[[menu('ARBEITSZEITEN',0),700],[menu('ARBEITSZEITEN',0),700,'c'],[az(),1600]]},
-  {t:L=>L.s.stat,aft:'statl',fr:[[az(),700],[az('status'),800,'status'],[{k:'stat',on:0},2200]]},
-  {t:L=>L.s.stat2,fr:[[{k:'stat',on:0},1300],[{k:'stat',on:1},1300],[{k:'stat',on:2},1300]],stat:true}],
+  {t:L=>L.s.stat,aft:'scan',fr:[[az(),700],[az('status'),800,'status'],[scan('← MEIN STATUS'),1600]]},
+  {t:L=>L.s.id,objs:'id',aft:'statl',fr:[[scan('← MEIN STATUS'),700,'card'],[scan('← MEIN STATUS'),1100,'in'],[{k:'stat',on:0},2200,'beep']]},
+  {t:L=>L.s.stat2,fr:[[{k:'stat',on:0},1400],[{k:'stat',on:1},1400],[{k:'stat',on:2},1400]],stat:true}],
  fehler:[
   {e:0,fr:[[az(),700],[az('play'),900,'play'],[ok('ARBEIT BEGONNEN','#2f7a4f'),2000]]},
   {e:1,fr:[[az(),700],[az('stop'),900,'stop'],[ok('ARBEIT BEENDET','#a83232'),2000]]},
   {e:2,fr:[[az('pause'),1200],[az(),400],[az('stop'),900,'stop'],[ok('ARBEIT BEENDET','#a83232'),2000]]},
   {e:3,fr:[[az(),600],[az('pause'),900,'pause'],[ok('ARBEIT UNTERBROCHEN','#b5701f'),1400],[az(),600],[az('play'),900,'play'],[ok('ARBEIT BEGONNEN','#2f7a4f'),1800]]}]};
 ['start','pause','end'].forEach(k=>{const b={start:'play',pause:'pause',end:'stop'}[k],res={start:'ARBEIT BEGONNEN',pause:'ARBEIT UNTERBROCHEN',end:'ARBEIT BEENDET'}[k];
- F[k]=[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
+ F[k]=[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[{k:'off'},700],[{k:'off'},700,'c'],[menu('···',0),700],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
   {t:L=>L.s.center,aft:'btns',fr:[[menu('ARBEITSZEITEN',0),700],[menu('ARBEITSZEITEN',0),700,'c'],[az(),1600]]},
   {t:L=>L.s.press(BTN[b][0],L.g[b]),aft:'scan',fr:[[az(),700],[az(b),900,b],[scan('← ARBEITSZEITEN'),1500]]},
   {t:L=>L.s.id,objs:'id',fr:[[scan('← ARBEITSZEITEN'),700,'card'],[scan('← ARBEITSZEITEN'),1100,'in'],[ok(res,BTN[b][1]),2200,'beep']],end:res}];});
@@ -590,7 +598,8 @@ function scrHTML(st){
  if(st.k==='az')return `<div class="hd">← ARBEITSZEITEN</div><div class="btns">${['play','pause','stop'].map(b=>`<span class="bt ${st.hl===b?'on':''}" style="--c:${BTN[b][1]}" data-k="${b}">${BTN[b][0]}</span>`).join('')}</div><div class="stbar ${st.hl==='status'?'on':''}" data-k="status">MEIN STATUS</div>`;
  if(st.k==='scan')return `<div class="hd">${st.hd}</div><div style="display:flex;align-items:center;gap:6%;width:90%;justify-content:center">${IDC.replace('<svg','<svg style="width:30%"')}<span class="lb" style="text-align:start">BITTE SCANNEN<br>SIE IHRE ID</span></div>`;
  if(st.k==='ok')return `<div class="ok" style="--c:#8fb52b">✓</div><div class="lb">${st.txt}</div>`;
- if(st.k==='stat'){const c=['#2f7a4f','#b5701f','#a83232'];return `<div class="hd">← MEIN STATUS</div><div class="sts">${['ARBEIT','PAUSE','FREIZEIT'].map((w,j)=>`<span class="${st.on===j?'on':''}"><i class="dot" style="background:${c[j]}"></i>${w}</span>`).join('')}</div>`}
+ if(st.k==='stat'){const w=['ARBEIT','PAUSE','FREIZEIT'][st.on];return `<div class="hd">MEIN STATUS</div><div class="lb onest">${w}</div>`}
+ if(st.k==='off')return `<div class="sleep" data-k="c"></div>`;
  return '';}
 /* plays the frames once, keeps the last picture, then offers "watch again" */
 function play(frames,onDone){
