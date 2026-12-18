@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d3363">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Stempel-Hilfe Webfleet</title>
+<meta name="claude:search" content="Prototyp einer Schritt-für-Schritt-Hilfe zum Stempeln der Arbeitszeit am Webfleet-Gerät im Fahrzeug. Man wählt zuerst die Sprache, dann Anmelden, Beginnen, Pause, Beenden oder Status prüfen, und geht mit großen Weiter-Knöpfen im eigenen Tempo durch animierte Gerätebilder. Wie eine interaktive Kurzanleitung oder ein Klick-Tutorial für Tablet und Handy.">
+<style>
+/* VOICE everyday, calm and very clear: older drivers, little German, one hand free
+   IDEA the printed Müller Mobility Kurzanleitung turned into one step per screen, beside the real Webfleet device
+   PICTURE the drawn Webfleet terminal, large, animating the one action of the current step
+   COLOUR white ground, Müller navy, step colours from the Anleitung: green begin, amber pause, red end
+   TYPE the device's own system font (no external font), large
+   LAYOUT laptop: device left, text and buttons right; tablet/phone: device on top, text and big buttons below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#14213d,#eef2f8);--mute:light-dark(#55607a,#a9b3c7);--line:light-dark(#dfe4ee,#2a3550);--panel:light-dark(#f3f6fb,#18223a);--navy:#1d3363;--navy2:light-dark(#1d3363,#8fb0ff);--go:#2f7a4f;--pa:#b5701f;--st:#a83232;--focus:#f2b705}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.app{min-height:100%;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);background:var(--navy);color:#fff}
+.top{flex-wrap:wrap}
+.top b{font-size:20px;white-space:nowrap}
+.top .r{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-size:16px}
+main{flex:1;padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1180px;width:100%;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 24px;font-size:19px}
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:760px}
+.lang{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:22px 24px;border:3px solid var(--line);border-radius:18px;background:var(--panel);font-size:26px;font-weight:700;text-align:start;min-height:96px}
+.lang:hover{border-color:var(--navy2)}
+.lang small{font-size:15px;font-weight:400;color:var(--mute)}
+.b.auto{border-color:var(--c,var(--navy));color:var(--c,var(--navy2))}
+.flag{width:64px;height:42px;border-radius:6px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.f-de{background:linear-gradient(#111 0 33.3%,#dd0000 33.3% 66.6%,#ffce00 66.6%)}
+.f-en{background:#012169;position:relative;overflow:hidden}
+.f-en::before{content:"";position:absolute;inset:0;background:linear-gradient(#012169 0 0) center/100% 0,linear-gradient(#fff 0 0) center/100% 34%,linear-gradient(#fff 0 0) center/22% 100%;background-repeat:no-repeat}
+.f-en::after{content:"";position:absolute;inset:0;background:linear-gradient(#c8102e 0 0) center/100% 18%,linear-gradient(#c8102e 0 0) center/12% 100%;background-repeat:no-repeat}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.task{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;align-items:center;text-align:start;padding:18px 20px;border-radius:18px;border:3px solid var(--line);background:var(--panel);min-height:104px}
+.task:hover{border-color:var(--c,var(--navy2))}
+.task .ic{grid-row:span 2;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--c,var(--navy));color:#fff;font-size:30px}
+.task b{font-size:23px;line-height:1.15}
+.task small{color:var(--mute);font-size:16px}
+.hint{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--panel);color:var(--ink);font-size:17px;max-width:760px}
+.hint strong{white-space:nowrap}
+.flow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stage{background:var(--panel);border-radius:22px;padding:clamp(18px,3vw,36px) clamp(18px,3vw,36px) 92px;display:grid;place-items:center}
+.dev{position:relative;width:min(100%,460px);aspect-ratio:1.42;background:linear-gradient(160deg,#2b2d31,#16171a);border-radius:26px;padding:6% 24% 6% 6%;box-shadow:0 14px 0 -6px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+.scr{position:relative;height:100%;background:linear-gradient(#f4f6f7,#e5e9ec);border-radius:10px;color:#1a1d22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;overflow:hidden;font-family:system-ui,sans-serif;font-weight:700;text-align:center;padding:6% 5%}
+.scr .hd{position:absolute;top:6%;left:0;right:0;font-size:clamp(9px,1.6vw,12px);color:#5c6570;letter-spacing:.04em}
+.scr .lb{font-size:clamp(11px,2.3vw,17px);letter-spacing:.03em}
+.scr .ar{position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(18px,3.6vw,28px);color:#5c6570;line-height:1;padding:4px}
+.scr .ar.l{left:6%}.scr .ar.r{right:6%}
+.scr .ar.on{color:#1a1d22;transform:translateY(-50%) scale(1.35)}
+.scr svg{width:28%;height:auto}
+.btns{display:flex;gap:8%;justify-content:center;width:100%}
+.bt{width:22%;aspect-ratio:1;border-radius:50%;background:#d2d7dc;display:grid;place-items:center;font-size:clamp(12px,2.6vw,20px);color:#2a2e35}
+.bt.on{background:var(--c);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+.stbar{width:80%;padding:4% 0;border-radius:6px;background:#d2d7dc;font-size:clamp(9px,1.7vw,13px)}
+.stbar.on{background:var(--navy);color:#fff}
+.ok{width:24%;aspect-ratio:1;border-radius:50%;border:4px solid var(--c,#2f7a4f);display:grid;place-items:center;color:var(--c,#2f7a4f);font-size:clamp(18px,4vw,32px)}
+.sts{display:grid;gap:6px;width:90%}
+.sts span{display:flex;align-items:center;gap:8px;justify-content:center;padding:4px;border-radius:6px;font-size:clamp(10px,1.9vw,14px)}
+.sts span.on{background:#fff;box-shadow:0 0 0 2px var(--go)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.rd{position:absolute;top:0;bottom:0;right:0;width:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10%;color:#9aa2ab}
+.rd svg{width:56%}
+.rd span{font:700 clamp(9px,1.6vw,12px) system-ui,sans-serif;color:#cfd4da}
+.rd.beep svg{color:#5fd18b;filter:drop-shadow(0 0 6px #5fd18b)}
+.tap{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(242,183,5,.35);border:3px solid var(--focus);opacity:0;pointer-events:none}
+.tap.go{animation:tap 1s ease-out}
+@keyframes tap{0%{opacity:0;transform:scale(1.6)}30%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1)}}
+.card{position:absolute;right:-6%;bottom:-34%;width:26%;aspect-ratio:1.58;border-radius:8px;background:linear-gradient(135deg,#f6c9d6,#e7a3b8);box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .9s cubic-bezier(.3,.8,.3,1),opacity .4s;opacity:0;display:grid;grid-template-columns:30% 1fr;gap:6%;padding:7%}
+.card i{background:#c27d93;border-radius:3px}
+.card em{display:grid;gap:14%;align-content:center}
+.card em::before,.card em::after{content:"";height:5px;border-radius:3px;background:#c27d93}
+.card.show{opacity:1}
+.card.in{transform:translate(-8%,-118%)}
+.txt{display:grid;gap:18px}
+.stepno{font-size:17px;color:var(--mute);font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.prog i.on{background:var(--c,var(--navy2))}
+.say{font-size:clamp(26px,3.4vw,36px);line-height:1.18;font-weight:700;margin:0;text-wrap:balance}
+.say kbd{font:inherit;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:0 8px;white-space:nowrap}
+.gloss{color:var(--mute);font-size:18px;margin:-8px 0 0}
+.when{border-left:6px solid var(--c,var(--navy));padding:6px 0 6px 14px;font-size:18px}
+.nav{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:6px}
+.b{min-height:64px;border-radius:16px;border:3px solid var(--line);background:var(--bg);font-size:21px;font-weight:700;padding:10px 16px}
+.b.main{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+.b.small{min-height:52px;font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.done{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:700;color:var(--go)}
+.demo{border-top:1px solid var(--line);padding:14px max(4vw,16px) 20px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-height:40px;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.part{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font-size:20px;font-weight:700}
+.part:first-of-type{margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:4px 14px;font-size:16px;font-weight:700;background:var(--navy);color:#fff;white-space:nowrap}
+.badge.all{background:var(--go)}
+.remind{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:3px solid var(--go);background:color-mix(in srgb,var(--go) 8%,var(--bg));font-size:21px;font-weight:700;margin:0 0 8px;max-width:900px}
+.remind kbd,.after kbd,.err kbd,.success kbd{font:inherit;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:0 8px;white-space:nowrap}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:26px}
+.stage{position:relative;direction:ltr}
+.replay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 22px;border-radius:999px;border:0;background:var(--navy);color:#fff;font-size:20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.replay[hidden]{display:none}
+.after{font-size:19px;padding:12px 16px;border-radius:12px;background:var(--panel)}
+.after b{display:block;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.objs{display:flex;gap:14px;flex-wrap:wrap}
+.obj{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);font-size:17px;line-height:1.25}
+.obj svg{width:64px;height:auto;flex:none}
+.obj small{display:block;color:var(--mute);font-size:15px}
+.success{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:14px 16px;border-radius:14px;border:3px solid var(--c,var(--go));font-size:20px;font-weight:700}
+.success .ok{width:48px;border-width:4px;font-size:24px}
+.success small{grid-column:2;font-weight:400;font-size:16px;color:var(--mute)}
+.success small a,.hint a{color:inherit}
+.faq{display:grid;gap:14px;max-width:900px}
+.q{padding:16px 18px;border-radius:16px;border:3px solid var(--line);background:var(--panel);display:grid;gap:8px}
+.q b{font-size:22px;line-height:1.2}
+.q p{margin:0;font-size:19px}
+.q .row{margin-top:4px}
+.call{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:19px;font-weight:700}
+.call{max-width:100%;text-align:start;line-height:1.2}.call .ct{display:flex;flex-direction:column}.call small{font-weight:700;font-size:21px;white-space:nowrap;unicode-bidi:isolate}
+.err{display:grid;gap:6px}
+.err .no{color:var(--st);font-weight:700;font-size:19px}
+.err .yes{color:var(--go);font-weight:700;font-size:19px}
+@media(max-width:820px){.flow{grid-template-columns:1fr}.stage{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){.tap,.card{transition:none;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><b id="brand">Müller Mobility</b><div class="r" id="topr"></div></header>
+  <main id="main"></main>
+  <footer class="demo" dir="ltr">
+    <span>Prototyp · Webfleet-Gerät · Übersetzungen noch nicht von Muttersprachlern geprüft</span>
+    <span>Ansicht:</span>
+    <span class="seg" role="group" aria-label="Ansicht">
+      <button type="button" id="m-tab" aria-pressed="true">Tablet im Fahrzeug</button>
+      <button type="button" id="m-pho" aria-pressed="false">Eigenes Handy</button>
+    </span>
+    <span id="modenote"></span>
+  </footer>
+</div>
+<script>
+{
+const SHOW_FEHLER=false; /* "Häufige Fehler" vorerst ausgeblendet (Karla, 15.12.) */
+const PHONE='0291 20252055',TEL='tel:+4929120252055';
+const T={
+de:{dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'Automatisch abspielen',stopAuto:'Anhalten',pick:'Sprache wählen',pickLead:'Bitte tippen Sie auf Ihre Sprache.',title:'Arbeitszeit stempeln',lead:'Ihr Lohn wird nach diesen Zeiten berechnet.',
+ remind:['Jeden Tag: vor der ersten Tour <kbd>▶</kbd> Beginnen, nach der letzten Tour <kbd>■</kbd> Beenden.','Jeden Tag: vor der ersten Tour Beginnen, nach der letzten Tour Beenden.'],
+ part1:'Teil 1 · Im Fahrzeug anmelden',part2:'Teil 2 · Arbeitszeit stempeln',onlyDrv:'Nur Fahrer',allP:'Fahrer und Begleitung',
+ lang:'Sprache',home:'Übersicht',back:'Zurück',next:'Weiter',fin:'Fertig',read:'Vorlesen',again:'Nochmal ansehen',step:(n,m)=>`Schritt ${n} von ${m}`,
+ after:'Danach zeigt das Gerät',callBtn:'Disposition anrufen',help:'Hat es nicht geklappt?',helpLink:'Was tun, wenn …?',
+ objLic:['Führerschein','Fahrer'],objTag:['Anhänger','Begleitung'],
+ tasks:{login:['Als Fahrer anmelden','Bei Fahrzeugübernahme bzw. zu Wochenbeginn'],start:['Arbeit beginnen','Vor der ersten Tour und nach jeder Pause'],pause:['Pause','Zwischen Touren am selben Tag'],end:['Arbeit beenden','Nach der letzten Tour des Tages'],status:['Läuft meine Zeit?','Status am Gerät prüfen'],fehler:['Häufige Fehler','So passiert es nicht'],faq:['Was tun, wenn …?','Fahrzeugwechsel, vergessen, Gerät liest nicht']},
+ s:{scroll:(x,gl)=>[`Mit <kbd>◀</kbd> <kbd>▶</kbd> blättern, bis <kbd>${x}</kbd> erscheint.`,`Mit den Pfeilen links und rechts blättern, bis ${cap(x)} erscheint.`],
+  center:['Die <b>Mitte</b> des Bildschirms antippen.','Die Mitte des Bildschirms antippen.'],
+  press:(s,n)=>[`Die Taste <kbd>${s}</kbd> antippen.`,`Die Taste ${n} antippen.`],
+  lic:['<b>Führerschein</b> an das Lesegerät rechts halten.','Halten Sie Ihren Führerschein an das Lesegerät rechts.'],
+  id:['<b>Führerschein</b> oder <b>Anhänger</b> an das Lesegerät rechts halten.','Halten Sie Ihren Führerschein oder Ihren Anhänger an das Lesegerät rechts.'],
+  shows:x=>[`Geschafft, wenn das Gerät <kbd>${x}</kbd> zeigt.`,`Geschafft, wenn das Gerät ${cap(x)} zeigt.`],
+  stat:['<kbd>MEIN STATUS</kbd> antippen.','Mein Status antippen.'],
+  stat2:['Das Gerät zeigt Ihren Status.','Das Gerät zeigt Ihren Status. Arbeit heißt: Zeit läuft. Pause heißt: Pause läuft. Freizeit heißt: Feierabend.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd>',menuAz:'<kbd>ARBEITSZEITEN</kbd>',btns:'die Tasten <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> und <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd>',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> oder <kbd>FREIZEIT</kbd>'},
+ noTick:'Kein Häkchen zu sehen?',
+ err:[{no:'Beginnen vergessen',yes:'Vor der ersten Tour immer <kbd>▶</kbd> Beginnen.',why:'Ohne Beginnen wird keine Arbeitszeit erfasst.',say:'Fehler: Beginnen vergessen. Richtig: Vor der ersten Tour immer Beginnen. Ohne Beginnen wird keine Arbeitszeit erfasst.'},
+  {no:'Beenden vergessen',yes:'Nach der letzten Tour immer <kbd>■</kbd> Beenden.',why:'Sonst läuft die Zeit über Nacht weiter.',say:'Fehler: Beenden vergessen. Richtig: Nach der letzten Tour immer Beenden. Sonst läuft die Zeit über Nacht weiter.'},
+  {no:'Pause statt Beenden gedrückt',yes:'<kbd>❚❚</kbd> Pause nur zwischen Touren. Nach der letzten Tour: <kbd>■</kbd> Beenden.',why:'Pause ist nicht Feierabend.',say:'Fehler: Pause statt Beenden gedrückt. Richtig: Pause nur zwischen Touren. Nach der letzten Tour: Beenden. Pause ist nicht Feierabend.'},
+  {no:'Zwischen Touren nichts gedrückt',yes:'Zwischen zwei Touren <kbd>❚❚</kbd> Pause, danach wieder <kbd>▶</kbd> Beginnen.',why:'So stimmt die Zeit für jede Tour.',say:'Fehler: Zwischen Touren nichts gedrückt. Richtig: Zwischen zwei Touren Pause, danach wieder Beginnen. So stimmt die Zeit für jede Tour.'}],
+ errNo:'Fehler',errYes:'Richtig',
+ faq:[{q:'Fahrzeug gewechselt?',a:'Fahrer: im neuen Fahrzeug neu anmelden (Teil 1). Sonst nichts tun, die Zeit läuft weiter.',go:'login',say:'Fahrzeug gewechselt? Fahrer: im neuen Fahrzeug neu anmelden. Sonst nichts tun, die Zeit läuft weiter.'},
+  {q:'Stempeln vergessen oder falsche Taste gedrückt?',a:'Bitte sofort die Disposition anrufen.',call:1,say:'Stempeln vergessen oder falsche Taste gedrückt? Bitte sofort die Disposition anrufen.'},
+  {q:'Gerät reagiert nicht oder liest den Führerschein bzw. Anhänger nicht?',a:'Bitte sofort die Disposition anrufen.',call:1,say:'Das Gerät reagiert nicht oder liest den Führerschein oder Anhänger nicht? Bitte sofort die Disposition anrufen.'},
+  {q:'Nicht sicher, ob Ihre Zeit läuft?',a:'Am Gerät den Status prüfen.',go:'status',say:'Nicht sicher, ob Ihre Zeit läuft? Prüfen Sie am Gerät Ihren Status.'}],
+ open:'Zeigen',
+ g:{FAHRER:'',ARBEITSZEITEN:'',play:'Beginnen',pause:'Pause',stop:'Beenden'},
+ st:[['ARBEIT','Zeit läuft'],['PAUSE','Pause läuft'],['FREIZEIT','Feierabend']]},
+en:{dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play automatically',stopAuto:'Stop',pick:'Choose language',pickLead:'Please tap your language.',title:'Clock your working time',lead:'Your pay is calculated from these times.',
+ remind:['Every day: before the first trip <kbd>▶</kbd> Start, after the last trip <kbd>■</kbd> End.','Every day: before the first trip, press Start. After the last trip, press End.'],
+ part1:'Part 1 · Sign in to the vehicle',part2:'Part 2 · Clock your working time',onlyDrv:'Drivers only',allP:'Drivers and escorts',
+ lang:'Language',home:'Overview',back:'Back',next:'Next',fin:'Done',read:'Read aloud',again:'Watch again',step:(n,m)=>`Step ${n} of ${m}`,
+ after:'Then the device shows',callBtn:'Call dispatch',help:'Did it not work?',helpLink:'What to do if …?',
+ objLic:['Driving licence','Drivers'],objTag:['Tag','Escorts'],
+ tasks:{login:['Sign in as driver','When taking over a vehicle and at the start of the week'],start:['Start work','Before the first trip and after every break'],pause:['Break','Between trips on the same day'],end:['End work','After the last trip of the day'],status:['Is my time running?','Check your status on the device'],fehler:['Common mistakes','How to avoid them'],faq:['What to do if …?','Changed vehicle, forgot, device does not read']},
+ s:{scroll:(x,gl)=>[`Use <kbd>◀</kbd> <kbd>▶</kbd> until <kbd>${x}</kbd> appears.`,`Use the left and right arrows until ${gl||x} appears.`],
+  center:['Tap the <b>middle</b> of the screen.','Tap the middle of the screen.'],
+  press:(s,n)=>[`Tap the <kbd>${s}</kbd> button.`,`Tap the ${n} button.`],
+  lic:['Hold your <b>driving licence</b> to the reader on the right.','Hold your driving licence to the reader on the right.'],
+  id:['Hold your <b>driving licence</b> or <b>tag</b> to the reader on the right.','Hold your driving licence or your tag to the reader on the right.'],
+  shows:(x,gl)=>[`Done when the device shows <kbd>${x}</kbd>.`,`Done when the device shows ${gl||x}.`],
+  stat:['Tap <kbd>MEIN STATUS</kbd>.','Tap My status.'],
+  stat2:['The device shows your status.','The device shows your status. Arbeit means: time is running. Pause means: break is running. Freizeit means: finished for the day.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (driver)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (working times)',btns:'the buttons <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> and <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (please scan your ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> or <kbd>FREIZEIT</kbd>'},
+ noTick:'No tick on the screen?',
+ err:[{no:'Forgot to start',yes:'Before the first trip, always <kbd>▶</kbd> Start.',why:'Without Start, no working time is recorded.',say:'Mistake: forgot to start. Right: before the first trip, always press Start. Without Start, no working time is recorded.'},
+  {no:'Forgot to end',yes:'After the last trip, always <kbd>■</kbd> End.',why:'Otherwise the time keeps running overnight.',say:'Mistake: forgot to end. Right: after the last trip, always press End. Otherwise the time keeps running overnight.'},
+  {no:'Pressed Break instead of End',yes:'<kbd>❚❚</kbd> Break only between trips. After the last trip: <kbd>■</kbd> End.',why:'A break is not the end of the day.',say:'Mistake: pressed Break instead of End. Right: Break only between trips. After the last trip, press End. A break is not the end of the day.'},
+  {no:'Pressed nothing between trips',yes:'Between two trips <kbd>❚❚</kbd> Break, then <kbd>▶</kbd> Start again.',why:'This way the time is right for every trip.',say:'Mistake: pressed nothing between trips. Right: between two trips press Break, then Start again. This way the time is right for every trip.'}],
+ errNo:'Mistake',errYes:'Right',
+ faq:[{q:'Changed vehicle?',a:'Drivers: sign in again in the new vehicle (Part 1). Nothing else to do, your time keeps running.',go:'login',say:'Changed vehicle? Drivers: sign in again in the new vehicle. Nothing else to do, your time keeps running.'},
+  {q:'Forgot to clock or pressed the wrong button?',a:'Please call dispatch straight away.',call:1,say:'Forgot to clock, or pressed the wrong button? Please call dispatch straight away.'},
+  {q:'Device does not respond or does not read your licence or tag?',a:'Please call dispatch straight away.',call:1,say:'The device does not respond, or does not read your licence or tag? Please call dispatch straight away.'},
+  {q:'Not sure if your time is running?',a:'Check your status on the device.',go:'status',say:'Not sure if your time is running? Check your status on the device.'}],
+ open:'Show me',
+ g:{FAHRER:'driver',ARBEITSZEITEN:'working times','SIE SIND ANGEMELDET':'you are signed in','ARBEIT BEGONNEN':'work started','ARBEIT UNTERBROCHEN':'work paused','ARBEIT BEENDET':'work ended',play:'Start',pause:'Break',stop:'End'},
+ st:[['ARBEIT','time is running'],['PAUSE','break is running'],['FREIZEIT','finished for the day']]},
+pl:{dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotknij swojego języka.',title:'Rejestracja czasu pracy',lead:'Twoje wynagrodzenie jest obliczane na podstawie tych czasów.',
+ remind:['Codziennie: przed pierwszym kursem <kbd>▶</kbd> Rozpocznij, po ostatnim kursie <kbd>■</kbd> Zakończ.','Codziennie: przed pierwszym kursem naciśnij Rozpocznij, po ostatnim kursie naciśnij Zakończ.'],
+ part1:'Część 1 · Logowanie w pojeździe',part2:'Część 2 · Rejestracja czasu pracy',onlyDrv:'Tylko kierowcy',allP:'Kierowcy i opiekunowie',
+ lang:'Język',home:'Przegląd',back:'Wstecz',next:'Dalej',fin:'Gotowe',read:'Czytaj na głos',again:'Zobacz ponownie',step:(n,m)=>`Krok ${n} z ${m}`,
+ after:'Potem urządzenie pokazuje',callTxt:'Zadzwoń do dyspozytora:',help:'Nie udało się?',helpLink:'Co zrobić, gdy …?',auto:'Odtwórz automatycznie',stopAuto:'Zatrzymaj',
+ objLic:['Prawo jazdy','Kierowcy'],objTag:['Brelok','Opiekunowie'],
+ tasks:{login:['Zaloguj się jako kierowca','Przy przejęciu pojazdu i na początku tygodnia'],start:['Rozpocznij pracę','Przed pierwszym kursem i po każdej przerwie'],pause:['Przerwa','Między kursami tego samego dnia'],end:['Zakończ pracę','Po ostatnim kursie dnia'],status:['Czy mój czas leci?','Sprawdź status na urządzeniu'],fehler:['Częste błędy','Jak ich uniknąć'],faq:['Co zrobić, gdy …?','Zmiana pojazdu, zapomniałeś, urządzenie nie czyta']},
+ s:{scroll:(x,gl)=>[`Przewijaj <kbd>◀</kbd> <kbd>▶</kbd>, aż pojawi się <kbd>${x}</kbd>.`,`Przewijaj strzałkami w lewo i w prawo, aż pojawi się menu ${gl||x}.`],
+  center:['Dotknij <b>środka</b> ekranu.','Dotknij środka ekranu.'],
+  press:(s,n)=>[`Dotknij przycisku <kbd>${s}</kbd>.`,`Dotknij przycisku ${n}.`],
+  lic:['Przyłóż <b>prawo jazdy</b> do czytnika po prawej.','Przyłóż prawo jazdy do czytnika po prawej.'],
+  id:['Przyłóż <b>prawo jazdy</b> lub <b>brelok</b> do czytnika po prawej.','Przyłóż prawo jazdy lub brelok do czytnika po prawej.'],
+  shows:(x,gl)=>[`Gotowe, gdy urządzenie pokaże <kbd>${x}</kbd>.`,`Gotowe, gdy urządzenie pokaże: ${gl||x}.`],
+  stat:['Dotknij <kbd>MEIN STATUS</kbd>.','Dotknij przycisku Mój status.'],
+  stat2:['Urządzenie pokazuje twój status.','Urządzenie pokazuje twój status: czas leci, przerwa albo koniec pracy.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (kierowca)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (czas pracy)',btns:'przyciski <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> i <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (proszę zeskanować identyfikator)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> lub <kbd>FREIZEIT</kbd>'},
+ noTick:'Nie widać znaczka ✓?',
+ err:[{no:'Zapomniano rozpocząć',yes:'Przed pierwszym kursem zawsze <kbd>▶</kbd> Rozpocznij.',why:'Bez rozpoczęcia czas pracy nie jest rejestrowany.',say:'Błąd: zapomniano rozpocząć. Dobrze: przed pierwszym kursem zawsze naciśnij Rozpocznij. Bez tego czas pracy nie jest rejestrowany.'},
+  {no:'Zapomniano zakończyć',yes:'Po ostatnim kursie zawsze <kbd>■</kbd> Zakończ.',why:'Inaczej czas leci dalej przez całą noc.',say:'Błąd: zapomniano zakończyć. Dobrze: po ostatnim kursie zawsze naciśnij Zakończ. Inaczej czas leci dalej przez całą noc.'},
+  {no:'Naciśnięto Przerwa zamiast Zakończ',yes:'<kbd>❚❚</kbd> Przerwa tylko między kursami. Po ostatnim kursie: <kbd>■</kbd> Zakończ.',why:'Przerwa to nie koniec pracy.',say:'Błąd: naciśnięto Przerwa zamiast Zakończ. Dobrze: przerwa tylko między kursami. Po ostatnim kursie naciśnij Zakończ. Przerwa to nie koniec pracy.'},
+  {no:'Między kursami nic nie naciśnięto',yes:'Między dwoma kursami <kbd>❚❚</kbd> Przerwa, potem znowu <kbd>▶</kbd> Rozpocznij.',why:'Dzięki temu czas jest prawidłowy dla każdego kursu.',say:'Błąd: między kursami nic nie naciśnięto. Dobrze: między dwoma kursami naciśnij Przerwa, potem znowu Rozpocznij. Dzięki temu czas jest prawidłowy dla każdego kursu.'}],
+ errNo:'Błąd',errYes:'Dobrze',
+ faq:[{q:'Zmiana pojazdu?',a:'Kierowcy: zaloguj się ponownie w nowym pojeździe (część 1). Nic więcej, czas leci dalej.',go:'login',say:'Zmiana pojazdu? Kierowcy: zaloguj się ponownie w nowym pojeździe. Nic więcej, czas leci dalej.'},
+  {q:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk?',a:'Natychmiast zadzwoń do dyspozytora.',call:1,say:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk? Natychmiast zadzwoń do dyspozytora.'},
+  {q:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka?',a:'Natychmiast zadzwoń do dyspozytora.',call:1,say:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka? Natychmiast zadzwoń do dyspozytora.'},
+  {q:'Nie wiesz, czy twój czas leci?',a:'Sprawdź status na urządzeniu.',go:'status',say:'Nie wiesz, czy twój czas leci? Sprawdź status na urządzeniu.'}],
+ open:'Pokaż',
+ g:{FAHRER:'kierowca',ARBEITSZEITEN:'czas pracy','SIE SIND ANGEMELDET':'jesteś zalogowany','ARBEIT BEGONNEN':'praca rozpoczęta','ARBEIT UNTERBROCHEN':'praca przerwana','ARBEIT BEENDET':'praca zakończona',play:'Rozpocznij',pause:'Przerwa',stop:'Zakończ'},
+ st:[['ARBEIT','czas leci'],['PAUSE','przerwa'],['FREIZEIT','koniec pracy']]},
+ru:{dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язык',pickLead:'Нажмите на свой язык.',title:'Учёт рабочего времени',lead:'Ваша зарплата рассчитывается по этому времени.',
+ remind:['Каждый день: перед первой поездкой <kbd>▶</kbd> Начать, после последней поездки <kbd>■</kbd> Закончить.','Каждый день: перед первой поездкой нажмите Начать, после последней поездки нажмите Закончить.'],
+ part1:'Часть 1 · Вход в автомобиле',part2:'Часть 2 · Учёт рабочего времени',onlyDrv:'Только водители',allP:'Водители и сопровождающие',
+ lang:'Язык',home:'Обзор',back:'Назад',next:'Далее',fin:'Готово',read:'Прочитать вслух',again:'Посмотреть ещё раз',step:(n,m)=>`Шаг ${n} из ${m}`,
+ after:'Затем устройство показывает',callTxt:'Позвоните диспетчеру:',help:'Не получилось?',helpLink:'Что делать, если …?',auto:'Воспроизвести автоматически',stopAuto:'Остановить',
+ objLic:['Водительское удостоверение','Водители'],objTag:['Брелок','Сопровождающие'],
+ tasks:{login:['Войти как водитель','При приёме автомобиля и в начале недели'],start:['Начать работу','Перед первой поездкой и после каждого перерыва'],pause:['Перерыв','Между поездками в тот же день'],end:['Закончить работу','После последней поездки дня'],status:['Идёт ли моё время?','Проверить статус на устройстве'],fehler:['Частые ошибки','Как их избежать'],faq:['Что делать, если …?','Смена автомобиля, забыли, устройство не считывает']},
+ s:{scroll:(x,gl)=>[`Листайте <kbd>◀</kbd> <kbd>▶</kbd>, пока не появится <kbd>${x}</kbd>.`,`Листайте стрелками влево и вправо, пока не появится пункт ${gl||x}.`],
+  center:['Нажмите на <b>середину</b> экрана.','Нажмите на середину экрана.'],
+  press:(s,n)=>[`Нажмите кнопку <kbd>${s}</kbd>.`,`Нажмите кнопку ${n}.`],
+  lic:['Приложите <b>водительское удостоверение</b> к считывателю справа.','Приложите водительское удостоверение к считывателю справа.'],
+  id:['Приложите <b>водительское удостоверение</b> или <b>брелок</b> к считывателю справа.','Приложите водительское удостоверение или брелок к считывателю справа.'],
+  shows:(x,gl)=>[`Готово, когда устройство показывает <kbd>${x}</kbd>.`,`Готово, когда устройство показывает: ${gl||x}.`],
+  stat:['Нажмите <kbd>MEIN STATUS</kbd>.','Нажмите кнопку Мой статус.'],
+  stat2:['Устройство показывает ваш статус.','Устройство показывает ваш статус: время идёт, перерыв или конец рабочего дня.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (водитель)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (рабочее время)',btns:'кнопки <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> и <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (пожалуйста, отсканируйте ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> или <kbd>FREIZEIT</kbd>'},
+ noTick:'Не видно галочки?',
+ err:[{no:'Забыли начать',yes:'Перед первой поездкой всегда <kbd>▶</kbd> Начать.',why:'Без «Начать» рабочее время не записывается.',say:'Ошибка: забыли начать. Правильно: перед первой поездкой всегда нажимайте Начать. Без этого рабочее время не записывается.'},
+  {no:'Забыли закончить',yes:'После последней поездки всегда <kbd>■</kbd> Закончить.',why:'Иначе время идёт всю ночь.',say:'Ошибка: забыли закончить. Правильно: после последней поездки всегда нажимайте Закончить. Иначе время идёт всю ночь.'},
+  {no:'Нажали «Перерыв» вместо «Закончить»',yes:'<kbd>❚❚</kbd> Перерыв только между поездками. После последней поездки: <kbd>■</kbd> Закончить.',why:'Перерыв — это не конец рабочего дня.',say:'Ошибка: нажали Перерыв вместо Закончить. Правильно: перерыв только между поездками. После последней поездки нажмите Закончить. Перерыв — это не конец рабочего дня.'},
+  {no:'Между поездками ничего не нажали',yes:'Между двумя поездками <kbd>❚❚</kbd> Перерыв, потом снова <kbd>▶</kbd> Начать.',why:'Так время верно для каждой поездки.',say:'Ошибка: между поездками ничего не нажали. Правильно: между двумя поездками нажмите Перерыв, потом снова Начать. Так время верно для каждой поездки.'}],
+ errNo:'Ошибка',errYes:'Правильно',
+ faq:[{q:'Сменили автомобиль?',a:'Водители: снова войдите в новом автомобиле (часть 1). Больше ничего не нужно, время идёт дальше.',go:'login',say:'Сменили автомобиль? Водители: снова войдите в новом автомобиле. Больше ничего не нужно, время идёт дальше.'},
+  {q:'Забыли отметиться или нажали не ту кнопку?',a:'Сразу позвоните диспетчеру.',call:1,say:'Забыли отметиться или нажали не ту кнопку? Сразу позвоните диспетчеру.'},
+  {q:'Устройство не реагирует или не считывает удостоверение или брелок?',a:'Сразу позвоните диспетчеру.',call:1,say:'Устройство не реагирует или не считывает удостоверение или брелок? Сразу позвоните диспетчеру.'},
+  {q:'Не уверены, идёт ли ваше время?',a:'Проверьте статус на устройстве.',go:'status',say:'Не уверены, идёт ли ваше время? Проверьте статус на устройстве.'}],
+ open:'Показать',
+ g:{FAHRER:'водитель',ARBEITSZEITEN:'рабочее время','SIE SIND ANGEMELDET':'вы вошли в систему','ARBEIT BEGONNEN':'работа начата','ARBEIT UNTERBROCHEN':'работа прервана','ARBEIT BEENDET':'работа закончена',play:'Начать',pause:'Перерыв',stop:'Закончить'},
+ st:[['ARBEIT','время идёт'],['PAUSE','перерыв'],['FREIZEIT','конец рабочего дня']]},
+tr:{dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen dilinize dokunun.',title:'Çalışma saatini kaydetme',lead:'Maaşınız bu saatlere göre hesaplanır.',
+ remind:['Her gün: ilk seferden önce <kbd>▶</kbd> Başla, son seferden sonra <kbd>■</kbd> Bitir.','Her gün: ilk seferden önce Başla, son seferden sonra Bitir tuşuna basın.'],
+ part1:'Bölüm 1 · Araçta giriş yapma',part2:'Bölüm 2 · Çalışma saatini kaydetme',onlyDrv:'Sadece sürücüler',allP:'Sürücüler ve refakatçiler',
+ lang:'Dil',home:'Genel bakış',back:'Geri',next:'İleri',fin:'Bitti',read:'Sesli oku',again:'Tekrar izle',step:(n,m)=>`Adım ${n} / ${m}`,
+ after:'Sonra cihaz şunu gösterir',callTxt:'Dispeçeri arayın:',help:'İşe yaramadı mı?',helpLink:'Şu durumda ne yapmalı?',auto:'Otomatik oynat',stopAuto:'Durdur',
+ objLic:['Ehliyet','Sürücüler'],objTag:['Çipli anahtarlık','Refakatçiler'],
+ tasks:{login:['Sürücü olarak giriş yap','Aracı teslim alırken ve hafta başında'],start:['İşe başla','İlk seferden önce ve her moladan sonra'],pause:['Mola','Aynı gün seferler arasında'],end:['İşi bitir','Günün son seferinden sonra'],status:['Sürem işliyor mu?','Cihazda durumu kontrol et'],fehler:['Sık yapılan hatalar','Nasıl önlenir'],faq:['Şu durumda ne yapmalı?','Araç değişikliği, unuttum, cihaz okumuyor']},
+ s:{scroll:(x,gl)=>[`<kbd>◀</kbd> <kbd>▶</kbd> ile <kbd>${x}</kbd> görünene kadar kaydırın.`,`Sol ve sağ oklarla ${gl||x} menüsü görünene kadar kaydırın.`],
+  center:['Ekranın <b>ortasına</b> dokunun.','Ekranın ortasına dokunun.'],
+  press:(s,n)=>[`<kbd>${s}</kbd> tuşuna dokunun.`,`${n} tuşuna dokunun.`],
+  lic:['<b>Ehliyetinizi</b> sağdaki okuyucuya tutun.','Ehliyetinizi sağdaki okuyucuya tutun.'],
+  id:['<b>Ehliyetinizi</b> veya <b>çipli anahtarlığınızı</b> sağdaki okuyucuya tutun.','Ehliyetinizi veya çipli anahtarlığınızı sağdaki okuyucuya tutun.'],
+  shows:(x,gl)=>[`Cihazda <kbd>${x}</kbd> yazısı görününce tamam.`,`Cihazda ${gl||x} yazısı görününce tamam.`],
+  stat:['<kbd>MEIN STATUS</kbd> tuşuna dokunun.','Durumum tuşuna dokunun.'],
+  stat2:['Cihaz durumunuzu gösterir.','Cihaz durumunuzu gösterir: süre işliyor, mola veya mesai bitti.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (sürücü)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (çalışma saatleri)',btns:'<kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> tuşları ve <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (lütfen kimliğinizi okutun)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> veya <kbd>FREIZEIT</kbd>'},
+ noTick:'Onay işareti ✓ görünmüyor mu?',
+ err:[{no:'Başlamayı unutmak',yes:'İlk seferden önce her zaman <kbd>▶</kbd> Başla.',why:'Başla olmadan çalışma süresi kaydedilmez.',say:'Hata: başlamayı unutmak. Doğrusu: ilk seferden önce her zaman Başla tuşuna basın. Başla olmadan çalışma süresi kaydedilmez.'},
+  {no:'Bitirmeyi unutmak',yes:'Son seferden sonra her zaman <kbd>■</kbd> Bitir.',why:'Yoksa süre bütün gece işlemeye devam eder.',say:'Hata: bitirmeyi unutmak. Doğrusu: son seferden sonra her zaman Bitir tuşuna basın. Yoksa süre bütün gece işlemeye devam eder.'},
+  {no:'Bitir yerine Mola tuşuna basmak',yes:'<kbd>❚❚</kbd> Mola sadece seferler arasında. Son seferden sonra: <kbd>■</kbd> Bitir.',why:'Mola, mesainin bitişi değildir.',say:'Hata: Bitir yerine Mola tuşuna basmak. Doğrusu: Mola sadece seferler arasında. Son seferden sonra Bitir tuşuna basın. Mola, mesainin bitişi değildir.'},
+  {no:'Seferler arasında hiçbir şeye basmamak',yes:'İki sefer arasında <kbd>❚❚</kbd> Mola, sonra tekrar <kbd>▶</kbd> Başla.',why:'Böylece her seferin süresi doğru olur.',say:'Hata: seferler arasında hiçbir şeye basmamak. Doğrusu: iki sefer arasında Mola, sonra tekrar Başla tuşuna basın. Böylece her seferin süresi doğru olur.'}],
+ errNo:'Hata',errYes:'Doğrusu',
+ faq:[{q:'Araç mı değiştirdiniz?',a:'Sürücüler: yeni araçta tekrar giriş yapın (Bölüm 1). Başka bir şey yapmayın, süre işlemeye devam eder.',go:'login',say:'Araç mı değiştirdiniz? Sürücüler: yeni araçta tekrar giriş yapın. Başka bir şey yapmayın, süre işlemeye devam eder.'},
+  {q:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız?',a:'Lütfen hemen dispeçeri arayın.',call:1,say:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız? Lütfen hemen dispeçeri arayın.'},
+  {q:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu?',a:'Lütfen hemen dispeçeri arayın.',call:1,say:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu? Lütfen hemen dispeçeri arayın.'},
+  {q:'Sürenizin işleyip işlemediğinden emin değil misiniz?',a:'Cihazda durumunuzu kontrol edin.',go:'status',say:'Sürenizin işleyip işlemediğinden emin değil misiniz? Cihazda durumunuzu kontrol edin.'}],
+ open:'Göster',
+ g:{FAHRER:'sürücü',ARBEITSZEITEN:'çalışma saatleri','SIE SIND ANGEMELDET':'giriş yaptınız','ARBEIT BEGONNEN':'iş başladı','ARBEIT UNTERBROCHEN':'iş durduruldu','ARBEIT BEENDET':'iş bitti',play:'Başla',pause:'Mola',stop:'Bitir'},
+ st:[['ARBEIT','süre işliyor'],['PAUSE','mola'],['FREIZEIT','mesai bitti']]},
+ar:{dir:'rtl',name:'العربية',de:'Arabisch',pick:'اختر اللغة',pickLead:'يرجى الضغط على لغتك.',title:'تسجيل وقت العمل',lead:'يُحسب راتبك حسب هذه الأوقات.',
+ remind:['كل يوم: قبل الرحلة الأولى <kbd>▶</kbd> بدء، وبعد الرحلة الأخيرة <kbd>■</kbd> إنهاء.','كل يوم: قبل الرحلة الأولى اضغط على بدء، وبعد الرحلة الأخيرة اضغط على إنهاء.'],
+ part1:'الجزء 1 · تسجيل الدخول في المركبة',part2:'الجزء 2 · تسجيل وقت العمل',onlyDrv:'للسائقين فقط',allP:'السائقون والمرافقون',
+ lang:'اللغة',home:'نظرة عامة',back:'رجوع',next:'التالي',fin:'تم',read:'استمع',again:'شاهد مرة أخرى',step:(n,m)=>`الخطوة ${n} من ${m}`,
+ after:'بعد ذلك يعرض الجهاز',callTxt:'اتصل بمكتب التنسيق:',help:'لم ينجح ذلك؟',helpLink:'ماذا أفعل إذا …؟',auto:'تشغيل تلقائي',stopAuto:'إيقاف',
+ objLic:['رخصة القيادة','السائقون'],objTag:['الميدالية الإلكترونية','المرافقون'],
+ tasks:{login:['تسجيل الدخول كسائق','عند استلام المركبة وفي بداية الأسبوع'],start:['بدء العمل','قبل الرحلة الأولى وبعد كل استراحة'],pause:['استراحة','بين الرحلات في اليوم نفسه'],end:['إنهاء العمل','بعد آخر رحلة في اليوم'],status:['هل يُحتسب وقتي؟','تحقق من الحالة على الجهاز'],fehler:['أخطاء شائعة','كيف تتجنبها'],faq:['ماذا أفعل إذا …؟','تغيير المركبة، النسيان، الجهاز لا يقرأ']},
+ s:{scroll:(x,gl)=>[`مرّر باستخدام <kbd>◀</kbd> <kbd>▶</kbd> حتى يظهر <kbd>${x}</kbd>.`,`مرّر بالسهمين يمينًا ويسارًا حتى تظهر قائمة ${gl||x}.`],
+  center:['اضغط على <b>وسط</b> الشاشة.','اضغط على وسط الشاشة.'],
+  press:(s,n)=>[`اضغط على الزر <kbd>${s}</kbd>.`,`اضغط على زر ${n}.`],
+  lic:['ضع <b>رخصة القيادة</b> على القارئ على اليمين.','ضع رخصة القيادة على القارئ على اليمين.'],
+  id:['ضع <b>رخصة القيادة</b> أو <b>الميدالية الإلكترونية</b> على القارئ على اليمين.','ضع رخصة القيادة أو الميدالية الإلكترونية على القارئ على اليمين.'],
+  shows:(x,gl)=>[`تمّ عندما يعرض الجهاز <kbd>${x}</kbd>.`,`تمّ عندما يعرض الجهاز: ${gl||x}.`],
+  stat:['اضغط على <kbd>MEIN STATUS</kbd>.','اضغط على زر حالتي.'],
+  stat2:['يعرض الجهاز حالتك.','يعرض الجهاز حالتك: الوقت يُحتسب، أو استراحة، أو انتهاء الدوام.']},
+ aft:{menuDrv:'<kbd>FAHRER</kbd> (سائق)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (أوقات العمل)',btns:'الأزرار <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> و<kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (يرجى مسح بطاقتك)',statl:'<kbd>ARBEIT</kbd> أو <kbd>PAUSE</kbd> أو <kbd>FREIZEIT</kbd>'},
+ noTick:'لا تظهر علامة ✓؟',
+ err:[{no:'نسيان البدء',yes:'قبل الرحلة الأولى دائمًا <kbd>▶</kbd> بدء.',why:'بدون البدء لا يُسجَّل وقت العمل.',say:'خطأ: نسيان البدء. الصحيح: قبل الرحلة الأولى اضغط دائمًا على بدء. بدون ذلك لا يُسجَّل وقت العمل.'},
+  {no:'نسيان الإنهاء',yes:'بعد الرحلة الأخيرة دائمًا <kbd>■</kbd> إنهاء.',why:'وإلا يستمر احتساب الوقت طوال الليل.',say:'خطأ: نسيان الإنهاء. الصحيح: بعد الرحلة الأخيرة اضغط دائمًا على إنهاء. وإلا يستمر احتساب الوقت طوال الليل.'},
+  {no:'الضغط على استراحة بدل إنهاء',yes:'<kbd>❚❚</kbd> الاستراحة فقط بين الرحلات. بعد الرحلة الأخيرة: <kbd>■</kbd> إنهاء.',why:'الاستراحة ليست نهاية الدوام.',say:'خطأ: الضغط على استراحة بدل إنهاء. الصحيح: الاستراحة فقط بين الرحلات. بعد الرحلة الأخيرة اضغط على إنهاء. الاستراحة ليست نهاية الدوام.'},
+  {no:'عدم الضغط على أي شيء بين الرحلات',yes:'بين رحلتين <kbd>❚❚</kbd> استراحة، ثم <kbd>▶</kbd> بدء من جديد.',why:'هكذا يكون الوقت صحيحًا لكل رحلة.',say:'خطأ: عدم الضغط على أي شيء بين الرحلات. الصحيح: بين رحلتين اضغط على استراحة، ثم على بدء من جديد. هكذا يكون الوقت صحيحًا لكل رحلة.'}],
+ errNo:'خطأ',errYes:'الصحيح',
+ faq:[{q:'هل غيّرت المركبة؟',a:'السائقون: سجّلوا الدخول من جديد في المركبة الجديدة (الجزء 1). لا شيء غير ذلك، الوقت يستمر.',go:'login',say:'هل غيّرت المركبة؟ السائقون: سجّلوا الدخول من جديد في المركبة الجديدة. لا شيء غير ذلك، الوقت يستمر.'},
+  {q:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟',a:'اتصل فورًا بمكتب التنسيق.',call:1,say:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟ اتصل فورًا بمكتب التنسيق.'},
+  {q:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟',a:'اتصل فورًا بمكتب التنسيق.',call:1,say:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟ اتصل فورًا بمكتب التنسيق.'},
+  {q:'لست متأكدًا هل يُحتسب وقتك؟',a:'تحقق من حالتك على الجهاز.',go:'status',say:'لست متأكدًا هل يُحتسب وقتك؟ تحقق من حالتك على الجهاز.'}],
+ open:'اعرض',
+ g:{FAHRER:'سائق',ARBEITSZEITEN:'أوقات العمل','SIE SIND ANGEMELDET':'تم تسجيل دخولك','ARBEIT BEGONNEN':'بدأ العمل','ARBEIT UNTERBROCHEN':'توقف العمل مؤقتًا','ARBEIT BEENDET':'انتهى العمل',play:'بدء',pause:'استراحة',stop:'إنهاء'},
+ st:[['ARBEIT','الوقت يُحتسب'],['PAUSE','استراحة'],['FREIZEIT','انتهاء الدوام']]}};
+function cap(x){return String(x).toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase())}
+const COL={login:'#1d3363',start:'#2f7a4f',pause:'#b5701f',end:'#a83232',status:'#1d3363',fehler:'#a83232',faq:'#1d3363'};
+const ICON={login:'<svg viewBox="0 0 40 40" width="34" fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="4"/><path d="M4 18h12M24 18h12M20 24v12"/></svg>',start:'▶',pause:'❚❚',end:'■',status:'?',fehler:'!',faq:'☎'};
+const WHEEL='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="4"/><path d="M4 18h12M24 18h12M20 24v12"/></svg>';
+const WATCH='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><circle cx="20" cy="22" r="14"/><path d="M20 22V13M16 4h8M20 4v4"/></svg>';
+const IDC='<svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="36" height="24" rx="3"/><rect x="6" y="8" width="10" height="9" fill="currentColor"/><path d="M6 21h20"/></svg>';
+const WAVES='<svg viewBox="0 0 30 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 14q6 6 0 12M14 9q10 11 0 22M20 4q14 16 0 32"/></svg>';
+const LIC='<svg viewBox="0 0 64 42" aria-hidden="true"><rect x="1" y="1" width="62" height="40" rx="5" fill="#f2c1cf" stroke="#c27d93" stroke-width="2"/><rect x="7" y="9" width="16" height="20" rx="2" fill="#c27d93"/><rect x="28" y="11" width="28" height="4" rx="2" fill="#c27d93"/><rect x="28" y="19" width="22" height="4" rx="2" fill="#c27d93"/><rect x="28" y="27" width="26" height="4" rx="2" fill="#c27d93"/></svg>';
+const FOB='<svg viewBox="0 0 64 42" aria-hidden="true"><circle cx="14" cy="21" r="7" fill="none" stroke="#8a93a0" stroke-width="3"/><path d="M21 21h4" stroke="#8a93a0" stroke-width="3"/><path d="M25 10h22a12 11 0 0 1 0 22H25z" fill="#1d3363"/><circle cx="31" cy="21" r="2.6" fill="#fff"/><path d="M40 15q4 6 0 12M45 12q6 9 0 18" stroke="#8fb0ff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+/* screen states */
+const menu=(item,hl)=>({k:'menu',item,hl});
+const az=hl=>({k:'az',hl});
+const scan=hd=>({k:'scan',hd});
+const ok=(txt,c)=>({k:'ok',txt,c});
+const BTN={play:['▶','#2f7a4f'],pause:['❚❚','#b5701f'],stop:['■','#a83232']};
+/* flows: each step = text, frames [state, ms, action], aft = what the device shows afterwards */
+const F={
+ login:[{t:L=>L.s.scroll('FAHRER',L.g.FAHRER),aft:'menuDrv',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('FAHRER',0),1600]]},
+  {t:L=>L.s.center,aft:'scan',fr:[[menu('FAHRER',0),700],[menu('FAHRER',0),700,'c'],[scan('← ANMELDEN'),1600]]},
+  {t:L=>L.s.lic,objs:'lic',fr:[[scan('← ANMELDEN'),700,'card'],[scan('← ANMELDEN'),1100,'in'],[ok('SIE SIND ANGEMELDET','#2f7a4f'),2200,'beep']],end:'SIE SIND ANGEMELDET'}],
+ status:[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
+  {t:L=>L.s.center,aft:'btns',fr:[[menu('ARBEITSZEITEN',0),700],[menu('ARBEITSZEITEN',0),700,'c'],[az(),1600]]},
+  {t:L=>L.s.stat,aft:'statl',fr:[[az(),700],[az('status'),800,'status'],[{k:'stat',on:0},2200]]},
+  {t:L=>L.s.stat2,fr:[[{k:'stat',on:0},1300],[{k:'stat',on:1},1300],[{k:'stat',on:2},1300]],stat:true}],
+ fehler:[
+  {e:0,fr:[[az(),700],[az('play'),900,'play'],[ok('ARBEIT BEGONNEN','#2f7a4f'),2000]]},
+  {e:1,fr:[[az(),700],[az('stop'),900,'stop'],[ok('ARBEIT BEENDET','#a83232'),2000]]},
+  {e:2,fr:[[az('pause'),1200],[az(),400],[az('stop'),900,'stop'],[ok('ARBEIT BEENDET','#a83232'),2000]]},
+  {e:3,fr:[[az(),600],[az('pause'),900,'pause'],[ok('ARBEIT UNTERBROCHEN','#b5701f'),1400],[az(),600],[az('play'),900,'play'],[ok('ARBEIT BEGONNEN','#2f7a4f'),1800]]}]};
+['start','pause','end'].forEach(k=>{const b={start:'play',pause:'pause',end:'stop'}[k],res={start:'ARBEIT BEGONNEN',pause:'ARBEIT UNTERBROCHEN',end:'ARBEIT BEENDET'}[k];
+ F[k]=[{t:L=>L.s.scroll('ARBEITSZEITEN',L.g.ARBEITSZEITEN),aft:'menuAz',fr:[[menu('···',0),900],[menu('···','r'),500,'r'],[menu('ARBEITSZEITEN',0),1600]]},
+  {t:L=>L.s.center,aft:'btns',fr:[[menu('ARBEITSZEITEN',0),700],[menu('ARBEITSZEITEN',0),700,'c'],[az(),1600]]},
+  {t:L=>L.s.press(BTN[b][0],L.g[b]),aft:'scan',fr:[[az(),700],[az(b),900,b],[scan('← ARBEITSZEITEN'),1500]]},
+  {t:L=>L.s.id,objs:'id',fr:[[scan('← ARBEITSZEITEN'),700,'card'],[scan('← ARBEITSZEITEN'),1100,'in'],[ok(res,BTN[b][1]),2200,'beep']],end:res}];});
+/* text of one flow step: [html, spoken] */
+function stepText(Ln,fl,st,last){
+ if(fl==='fehler'){const e=Ln.err[st.e];return [`<span class="err"><span class="no">✗ ${Ln.errNo}: ${esc(e.no)}</span><span class="yes">✓ ${Ln.errYes}:</span></span>${e.yes}`,e.say]}
+ const [h,s]=st.t(Ln);let said=s;
+ if(last&&st.end){const gl=Ln.g[st.end];said+=' '+Ln.s.shows(st.end,gl)[1]}
+ return [h,said];}
+/* every sentence the voice can say, per language (for the audio files) */
+function allSpeech(){const out=[];for(const lg of Object.keys(T)){const Ln=T[lg];out.push([lg,Ln.remind[1]]);
+ for(const fl of Object.keys(F))F[fl].forEach((st,i)=>out.push([lg,stepText(Ln,fl,st,i===F[fl].length-1)[1]]));
+ Ln.faq.forEach(f=>out.push([lg,f.say]));}
+ return out}
+function hash(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+window.__speech=()=>allSpeech().map(([lg,t])=>({lang:lg,text:t,file:`audio/${lg}-${hash(lg+'|'+t)}.mp3`}));
+let S={lang:null,mode:'tablet',view:'lang',flow:null,i:0};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+S.mode=store.get('sh-mode')==='phone'?'phone':'tablet';
+if(S.mode==='phone'&&T[store.get('sh-lang')]){S.lang=store.get('sh-lang');S.view='home'}
+const $=id=>document.getElementById(id);
+const L=()=>T[S.lang||'de'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let timer=null,idle=null,audio=null,vtok=0,autoTok=0;
+function scrHTML(st){
+ if(st.k==='menu'){const ic=st.item==='FAHRER'?WHEEL:st.item==='ARBEITSZEITEN'?WATCH:'';
+  return `<div class="hd">HAUPTMENÜ</div><span class="ar l">◁</span><span class="ar r ${st.hl==='r'?'on':''}" data-k="r">▷</span><div data-k="c">${ic||'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#cfd5da"/></svg>'}</div><div class="lb">${st.item}</div>`}
+ if(st.k==='az')return `<div class="hd">← ARBEITSZEITEN</div><div class="btns">${['play','pause','stop'].map(b=>`<span class="bt ${st.hl===b?'on':''}" style="--c:${BTN[b][1]}" data-k="${b}">${BTN[b][0]}</span>`).join('')}</div><div class="stbar ${st.hl==='status'?'on':''}" data-k="status">MEIN STATUS</div>`;
+ if(st.k==='scan')return `<div class="hd">${st.hd}</div><div style="display:flex;align-items:center;gap:6%;width:90%;justify-content:center">${IDC.replace('<svg','<svg style="width:30%"')}<span class="lb" style="text-align:start">BITTE SCANNEN<br>SIE IHRE ID</span></div>`;
+ if(st.k==='ok')return `<div class="ok" style="--c:${st.c}">✓</div><div class="lb">${st.txt}</div>`;
+ if(st.k==='stat'){const c=['#2f7a4f','#b5701f','#a83232'];return `<div class="hd">← MEIN STATUS</div><div class="sts">${['ARBEIT','PAUSE','FREIZEIT'].map((w,j)=>`<span class="${st.on===j?'on':''}"><i class="dot" style="background:${c[j]}"></i>${w}</span>`).join('')}</div>`}
+ return '';}
+/* plays the frames once, keeps the last picture, then offers "watch again" */
+function play(frames,onDone){
+ clearTimeout(timer);const scr=$('scr'),tap=$('tap'),card=$('card'),rd=$('rd'),dev=$('dev'),rp=$('rp');if(!scr)return;
+ if(rp)rp.hidden=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){const f=frames[frames.length-1];scr.innerHTML=scrHTML(f[0]);if(rp)rp.hidden=false;if(onDone)timer=setTimeout(onDone,1500);return}
+ let j=0;
+ const step=()=>{if(!$('scr'))return;const [st,ms,act]=frames[j];scr.innerHTML=scrHTML(st);rd.classList.remove('beep');tap.classList.remove('go');
+  if(j===0){card.className='card'}
+  if(act==='card')card.className='card show';
+  if(act==='in')card.className='card show in';
+  if(act==='beep'){rd.classList.add('beep');card.className='card show in'}
+  if(act&&!['card','in','beep'].includes(act)){const t=scr.querySelector(`[data-k="${act==='c'?'c':act}"]`);if(t){const a=t.getBoundingClientRect(),d=dev.getBoundingClientRect();tap.style.left=(a.left-d.left+a.width/2)+'px';tap.style.top=(a.top-d.top+a.height/2)+'px';tap.classList.remove('go');void tap.offsetWidth;tap.classList.add('go')}}
+  j++;
+  if(j<frames.length)timer=setTimeout(step,ms);
+  else timer=setTimeout(()=>{if($('rp'))$('rp').hidden=!!S.auto;if(onDone)onDone()},Math.min(ms,1200));};
+ step();}
+function stopVoice(){vtok++;try{if(audio){audio.pause();audio=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+/* recorded voice file first; the device's own voice only if the file is missing */
+function speak(text,onEnd){stopVoice();const tok=vtok,lg=S.lang||'de',a=new Audio(`audio/${lg}-${hash(lg+'|'+text)}.mp3`);audio=a;let done=false;
+ const fin=()=>{if(done||tok!==vtok)return;done=true;if(onEnd)onEnd()};
+ const est=()=>setTimeout(fin,Math.max(2500,text.length*75));
+ const fallback=()=>{if(audio!==a)return;audio=null;try{const u=new SpeechSynthesisUtterance(text);u.lang={de:'de-DE',en:'en-GB',pl:'pl-PL',ru:'ru-RU',tr:'tr-TR',ar:'ar'}[lg]||lg;u.rate=.9;u.onend=fin;u.onerror=()=>est();speechSynthesis.speak(u);if(onEnd)setTimeout(fin,Math.max(6000,text.length*120))}catch(e){est()}};
+ a.onended=fin;a.onerror=fallback;a.play().catch(fallback);}
+const SPK='<svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-4px;margin-inline-end:6px"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const PHN='<svg viewBox="0 0 24 24" width="26" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
+const callBtn=Ln=>`<span class="call">${PHN}<span class="ct">${esc(Ln.callTxt)}<small dir="ltr">${PHONE}</small></span></span>`; /* nur Text, kein Anruf-Link: Tablets können nicht telefonieren (Tobias, 15.12.) */
+function top(){const t=$('topr');t.innerHTML='';if(S.view==='lang')return;
+ const mk=(txt,fn)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=txt;b.onclick=fn;t.append(b)};
+ if(S.view!=='home')mk(L().home,()=>go('home'));mk(`${L().lang}: ${L().name}`,()=>go('lang'));}
+function go(v,flow){S.view=v;S.auto=false;autoTok++;if(flow){S.flow=flow;S.i=0}stopVoice();render();scrollTo(0,0)}
+const tile=(Ln,k)=>`<button type="button" class="task" style="--c:${COL[k]}" data-f="${k}"><span class="ic">${ICON[k]}</span><b>${Ln.tasks[k][0]}</b><small>${Ln.tasks[k][1]}</small></button>`;
+function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de';document.documentElement.dir=L().dir;top();const m=$('main');
+ if(S.view==='lang'){m.innerHTML=`<h1>${T.de.pick} · ${T.en.pick}</h1><p class="lead">${Object.keys(T).filter(k=>k!=='de'&&k!=='en').map(k=>`<span dir="${T[k].dir}" lang="${k}">${T[k].pick}</span>`).join(' · ')}</p><div class="langs">${Object.keys(T).map(k=>`<button type="button" class="lang" data-l="${k}"><span dir="${T[k].dir}" lang="${k}">${T[k].name}</span><small>${T[k].de}</small></button>`).join('')}</div>`;
+  m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;if(S.mode==='phone')store.set('sh-lang',S.lang);go('home')});return}
+ const Ln=L();
+ if(S.view==='home'){
+  m.innerHTML=`<h1>${Ln.title}</h1><p class="lead">${Ln.lead}</p>
+  <div class="remind"><span class="ok" style="--c:var(--go);width:44px;font-size:22px;border-width:3px;flex:none">✓</span><span>${Ln.remind[0]}</span><button type="button" class="b small" id="rd-h" style="margin-inline-start:auto;flex:none">${SPK}${Ln.read}</button></div>
+  <div class="part">${Ln.part1} <span class="badge">${Ln.onlyDrv}</span></div><div class="tasks">${tile(Ln,'login')}</div>
+  <div class="part">${Ln.part2} <span class="badge all">${Ln.allP}</span></div><div class="tasks">${['start','pause','end','status'].map(k=>tile(Ln,k)).join('')}</div>
+  <div class="more">${SHOW_FEHLER?tile(Ln,'fehler'):''}${tile(Ln,'faq')}</div>`;
+  $('rd-h').onclick=()=>speak(Ln.remind[1]);
+  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='faq'?go('faq'):go('flow',b.dataset.f));return}
+ if(S.view==='faq'){
+  m.innerHTML=`<h1>${Ln.tasks.faq[0]}</h1><div class="faq">${Ln.faq.map((f,j)=>`<div class="q"><b>${esc(f.q)}</b><p>${esc(f.a)}</p><div class="row">${f.call?callBtn(Ln):''}${f.go?`<button type="button" class="b small" data-go="${f.go}">${esc(Ln.open)}: ${esc(Ln.tasks[f.go][0])} ${Ln.dir==='rtl'?'←':'→'}</button>`:''}<button type="button" class="b small" data-say="${j}">${SPK}${Ln.read}</button></div></div>`).join('')}</div>`;
+  m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('flow',b.dataset.go));
+  m.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(Ln.faq[+b.dataset.say].say));return}
+ const fl=F[S.flow],st=fl[S.i],n=fl.length,c=COL[S.flow],last=S.i===n-1,[html,said]=stepText(Ln,S.flow,st,last);
+ const badge=S.flow==='login'?`<span class="badge">${Ln.onlyDrv}</span>`:['start','pause','end','status'].includes(S.flow)?`<span class="badge all">${Ln.allP}</span>`:'';
+ const g=Object.entries(Ln.g).filter(([k,v])=>v&&html.includes(k)&&k===k.toUpperCase()).map(([k,v])=>`${k} = ${v}`).join(' · ');
+ const objs=st.objs?`<div class="objs"><div class="obj">${LIC}<span>${Ln.objLic[0]}<small>${Ln.objLic[1]}</small></span></div>${st.objs==='id'?`<div class="obj">${FOB}<span>${Ln.objTag[0]}<small>${Ln.objTag[1]}</small></span></div>`:''}</div>`:'';
+ const aft=st.aft?`<div class="after"><b>${Ln.after}</b>${Ln.aft[st.aft]}</div>`:'';
+ const done=last&&st.end?`<div class="success" style="--c:${c}"><span class="ok" style="--c:${c}">✓</span><span>${Ln.s.shows(st.end,Ln.g[st.end])[0]}</span><small>${esc(Ln.noTick)} <a href="#" id="tofaq">${esc(Ln.helpLink)}</a></small></div>`:'';
+ const e=S.flow==='fehler'?`<p class="gloss">${esc(Ln.err[st.e].why)}</p>`:'';
+ m.innerHTML=`<div class="flow" style="--c:${c}"><div class="stage"><div class="dev" id="dev"><div class="scr" id="scr"></div><div class="rd" id="rd">${WAVES}<span>webfleet</span></div><div class="tap" id="tap"></div><div class="card" id="card"><i></i><em></em></div></div><button type="button" class="replay" id="rp" hidden><span aria-hidden="true">↻</span>${Ln.again}</button></div>
+ <div class="txt"><div><div class="stepno">${esc(Ln.tasks[S.flow][0])} · ${Ln.step(S.i+1,n)} ${badge}</div><div class="prog">${fl.map((_,j)=>`<i class="${j<=S.i?'on':''}"></i>`).join('')}</div></div>
+ <p class="say">${html}</p>${e}${g?`<p class="gloss">${esc(g)}</p>`:''}
+ ${objs}
+ ${st.stat?`<div class="when">${Ln.st.map(([w,d])=>`<div><b>${w}</b> = ${esc(d)}</div>`).join('')}</div>`:''}
+ ${aft}${done}
+ ${S.i===0&&Ln.tasks[S.flow]&&S.flow!=='fehler'?`<div class="when">${esc(Ln.tasks[S.flow][1])}</div>`:''}
+ <div class="row"><button type="button" class="b small" id="rd-a">${SPK}${Ln.read}</button><button type="button" class="b small auto" id="au">${S.auto?'❚❚ '+esc(Ln.stopAuto):'▶ '+esc(Ln.auto)}</button></div>
+ <div class="nav"><button type="button" class="b" id="bk">${S.i===0?Ln.home:Ln.back}</button><button type="button" class="b main" id="nx">${last?Ln.fin:Ln.next} ${last?'':(Ln.dir==='rtl'?'←':'→')}</button></div>
+ ${last&&S.flow!=='status'?`<p class="hint">${esc(Ln.help)} ${callBtn(Ln)}</p>`:''}</div></div>`;
+ $('rd-a').onclick=()=>speak(said);
+ $('au').onclick=()=>{if(S.auto){S.auto=false;autoTok++;stopVoice();clearTimeout(timer);$('au').textContent='▶ '+Ln.auto;if($('rp'))$('rp').hidden=false}else{S.auto=true;render()}};
+ $('rp').onclick=()=>play(st.fr);
+ if($('tofaq'))$('tofaq').onclick=ev=>{ev.preventDefault();go('faq')};
+ $('bk').onclick=()=>{S.auto=false;autoTok++;if(S.i===0)go('home');else{S.i--;stopVoice();render()}};
+ $('nx').onclick=()=>{S.auto=false;autoTok++;if(last)go('home');else{S.i++;stopVoice();render()}};
+ if(S.auto){const tok=++autoTok;let a=false,b=false;
+  const adv=()=>{if(tok!==autoTok||!S.auto||!a||!b)return;setTimeout(()=>{if(tok!==autoTok||!S.auto)return;poke();
+   if(last){S.auto=false;if($('au'))$('au').textContent='▶ '+Ln.auto;if($('rp'))$('rp').hidden=false}else{S.i++;render()}},900)};
+  play(st.fr,()=>{a=true;adv()});speak(said,()=>{b=true;adv()});}
+ else play(st.fr);}
+function setMode(md){S.mode=md;store.set('sh-mode',md);$('m-tab').setAttribute('aria-pressed',md==='tablet');$('m-pho').setAttribute('aria-pressed',md==='phone');
+ $('modenote').textContent=md==='tablet'?'Fragt jedes Mal nach der Sprache und springt nach 2 Min. ohne Tippen zurück zur Sprachwahl (nächster Fahrer).':'Merkt sich die Sprache auf diesem Handy.';
+ if(md==='phone'&&S.lang)store.set('sh-lang',S.lang);}
+$('m-tab').onclick=()=>setMode('tablet');$('m-pho').onclick=()=>setMode('phone');
+const poke=()=>{clearTimeout(idle);if(S.mode==='tablet')idle=setTimeout(()=>{S.lang=null;go('lang')},120000)};
+['pointerdown','keydown'].forEach(e=>addEventListener(e,poke));
+setMode(S.mode);poke();render();
+/* offline: keeps the page and the voice files on the device after the first visit (works on a normal web address) */
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
