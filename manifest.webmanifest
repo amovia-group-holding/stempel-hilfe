@@ -1,11 +1,11 @@
 {
- "name": "Stempel-Hilfe Arbeitszeit",
+ "name": "Stempel-Hilfe · Müller Mobility",
  "short_name": "Stempel-Hilfe",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
- "theme_color": "#1d3363",
+ "theme_color": "#ffffff",
  "lang": "de",
  "icons": [
   {
