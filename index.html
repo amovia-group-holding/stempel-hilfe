@@ -238,6 +238,33 @@ h1{font-size:clamp(28px,3.2vw,36px);margin-bottom:4px}
 .say.long{font-size:clamp(22px,2.2vw,26px)}
 @media(min-width:821px){.flow{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 @media(min-width:1000px){.tasks.four .task{padding-inline-end:30px}.tasks.four .task::after{inset-inline-end:12px}}
+
+/* ===== 18.12. nachmittags: Schritt-Seiten ruhiger, Dunkel-Modus ===== */
+.say{line-height:1.3}
+.say kbd{display:inline-block;line-height:1.15;padding:.02em .28em;margin:.05em 0;vertical-align:baseline}
+.flow{align-items:stretch}
+.txt{display:flex;flex-direction:column;gap:12px}
+.txt>.nav{margin-top:auto}
+.stepno{justify-content:space-between;flex-wrap:nowrap}
+.stepno>span{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.b.small.readbtn{flex:none;min-height:44px;font-size:16px;padding:6px 12px;color:var(--navy2)}
+.nav{grid-template-columns:auto minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
+.nav .b{line-height:1.15}
+.b.auto{font-size:17px;color:var(--navy2);padding:8px 12px}
+@media(max-width:820px){.txt{min-height:0}}
+.app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+main>.flow{flex:1 0 auto}
+@media(max-width:820px){.flow{grid-template-rows:auto 1fr}}
+.chip.theme{padding:8px 10px}
+.chip.theme svg{width:22px;height:22px}
+:root[data-theme=dark]{--bg:#0e0d2e;--panel:#1a1945;--line:#2f2e66;--ink:#eef0fb;--mute:#aeb2d4;--navy2:#c3c6ff;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
+:root[data-theme=dark] .top,:root[data-theme=dark] .legal{background:#141339}
+:root[data-theme=dark] #brand{filter:brightness(0) invert(1)}
+:root[data-theme=dark] .chip,:root[data-theme=dark] .icon-btn{background:var(--panel);color:var(--ink);border-color:var(--line)}
+:root[data-theme=dark] h1,:root[data-theme=dark] .part,:root[data-theme=dark] .task b,:root[data-theme=dark] .legal a{color:#fff}
+:root[data-theme=dark] .replay{background:#fff;color:#171449}
+:root[data-theme=dark] .lang .code,:root[data-theme=dark] .badge{background:#3b3a8f}
 </style>
 </head>
 <body>
@@ -248,6 +275,7 @@ h1{font-size:clamp(28px,3.2vw,36px);margin-bottom:4px}
     <span>Müller Mobility GmbH</span>
     <a href="https://muellermobility.de/impressum" target="_blank" rel="noopener">Impressum</a>
     <a href="https://muellermobility.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+    <span>Stand: Dezember 2026</span>
   </footer>
 </div>
 <script>
@@ -255,7 +283,7 @@ h1{font-size:clamp(28px,3.2vw,36px);margin-bottom:4px}
 const SHOW_FEHLER=false; /* "Häufige Fehler" vorerst ausgeblendet (Karla, 15.12.) */
 const PHONE='0291 20252055',TEL='tel:+4929120252055';
 const T={
-de:{dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'Automatisch abspielen',stopAuto:'Anhalten',pick:'Sprache wählen',pickLead:'Bitte tippen Sie auf Ihre Sprache.',title:'Arbeitszeit stempeln',lead:'Ihr Lohn wird nach diesen Zeiten berechnet.',
+de:{allN:n=>`Alle ${n} Schritte abspielen`,dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'Automatisch abspielen',stopAuto:'Anhalten',pick:'Sprache wählen',pickLead:'Bitte tippen Sie auf Ihre Sprache.',title:'Arbeitszeit stempeln',lead:'Ihr Lohn wird nach diesen Zeiten berechnet.',
  remind:['Jeden Tag: vor der ersten Tour <kbd>▶</kbd> Beginnen, nach der letzten Tour <kbd>■</kbd> Beenden.','Jeden Tag: vor der ersten Tour Beginnen, nach der letzten Tour Beenden.'],
  part1:'Teil 1 · Im Fahrzeug anmelden',part2:'Teil 2 · Arbeitszeit stempeln',onlyDrv:'Nur Fahrer',allP:'Fahrer und Begleitung',
  lang:'Sprache',home:'Übersicht',back:'Zurück',next:'Weiter',fin:'Fertig',read:'Vorlesen',again:'Nochmal ansehen',step:(n,m)=>`Schritt ${n} von ${m}`,
@@ -284,7 +312,7 @@ de:{dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'A
  open:'Zeigen',
  g:{FAHRER:'',ARBEITSZEITEN:'',play:'Beginnen',pause:'Pause',stop:'Beenden'},
  st:[['ARBEIT','Zeit läuft'],['PAUSE','Pause läuft'],['FREIZEIT','Feierabend']]},
-en:{dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play automatically',stopAuto:'Stop',pick:'Choose language',pickLead:'Please tap your language.',title:'Clock your working time',lead:'Your pay is calculated from these times.',
+en:{allN:n=>`Play all ${n} steps`,dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play automatically',stopAuto:'Stop',pick:'Choose language',pickLead:'Please tap your language.',title:'Clock your working time',lead:'Your pay is calculated from these times.',
  remind:['Every day: before the first trip <kbd>▶</kbd> Start, after the last trip <kbd>■</kbd> End.','Every day: before the first trip, press Start. After the last trip, press End.'],
  part1:'Part 1 · Sign in to the vehicle',part2:'Part 2 · Clock your working time',onlyDrv:'Drivers only',allP:'Drivers and escorts',
  lang:'Language',home:'Overview',back:'Back',next:'Next',fin:'Done',read:'Read aloud',again:'Watch again',step:(n,m)=>`Step ${n} of ${m}`,
@@ -313,7 +341,7 @@ en:{dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play a
  open:'Show me',
  g:{FAHRER:'driver',ARBEITSZEITEN:'working times','SIE SIND ANGEMELDET':'you are signed in','ARBEIT BEGONNEN':'work started','ARBEIT UNTERBROCHEN':'work paused','ARBEIT BEENDET':'work ended',play:'Start',pause:'Break',stop:'End'},
  st:[['ARBEIT','time is running'],['PAUSE','break is running'],['FREIZEIT','finished for the day']]},
-pl:{dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotknij swojego języka.',title:'Rejestracja czasu pracy',lead:'Twoje wynagrodzenie jest obliczane na podstawie tych czasów.',
+pl:{allN:n=>`Odtwórz wszystkie ${n} ${n<5?'kroki':'kroków'}`,dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotknij swojego języka.',title:'Rejestracja czasu pracy',lead:'Twoje wynagrodzenie jest obliczane na podstawie tych czasów.',
  remind:['Codziennie: przed pierwszym kursem <kbd>▶</kbd> Rozpocznij, po ostatnim kursie <kbd>■</kbd> Zakończ.','Codziennie: przed pierwszym kursem naciśnij Rozpocznij, po ostatnim kursie naciśnij Zakończ.'],
  part1:'Część 1 · Logowanie w pojeździe',part2:'Część 2 · Rejestracja czasu pracy',onlyDrv:'Tylko kierowcy',allP:'Kierowcy i opiekunowie',
  lang:'Język',home:'Przegląd',back:'Wstecz',next:'Dalej',fin:'Gotowe',read:'Czytaj na głos',again:'Zobacz ponownie',step:(n,m)=>`Krok ${n} z ${m}`,
@@ -342,7 +370,7 @@ pl:{dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotkni
  open:'Pokaż',
  g:{FAHRER:'kierowca',ARBEITSZEITEN:'czas pracy','SIE SIND ANGEMELDET':'jesteś zalogowany','ARBEIT BEGONNEN':'praca rozpoczęta','ARBEIT UNTERBROCHEN':'praca przerwana','ARBEIT BEENDET':'praca zakończona',play:'Rozpocznij',pause:'Przerwa',stop:'Zakończ'},
  st:[['ARBEIT','czas leci'],['PAUSE','przerwa'],['FREIZEIT','koniec pracy']]},
-ru:{dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язык',pickLead:'Нажмите на свой язык.',title:'Учёт рабочего времени',lead:'Ваша зарплата рассчитывается по этому времени.',
+ru:{allN:n=>`Все ${n} ${n<5?'шага':'шагов'} подряд`,dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язык',pickLead:'Нажмите на свой язык.',title:'Учёт рабочего времени',lead:'Ваша зарплата рассчитывается по этому времени.',
  remind:['Каждый день: перед первой поездкой <kbd>▶</kbd> Начать, после последней поездки <kbd>■</kbd> Закончить.','Каждый день: перед первой поездкой нажмите Начать, после последней поездки нажмите Закончить.'],
  part1:'Часть 1 · Вход в автомобиле',part2:'Часть 2 · Учёт рабочего времени',onlyDrv:'Только водители',allP:'Водители и сопровождающие',
  lang:'Язык',home:'Обзор',back:'Назад',next:'Далее',fin:'Готово',read:'Прочитать вслух',again:'Посмотреть ещё раз',step:(n,m)=>`Шаг ${n} из ${m}`,
@@ -371,7 +399,7 @@ ru:{dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язы�
  open:'Показать',
  g:{FAHRER:'водитель',ARBEITSZEITEN:'рабочее время','SIE SIND ANGEMELDET':'вы вошли в систему','ARBEIT BEGONNEN':'работа начата','ARBEIT UNTERBROCHEN':'работа прервана','ARBEIT BEENDET':'работа закончена',play:'Начать',pause:'Перерыв',stop:'Закончить'},
  st:[['ARBEIT','время идёт'],['PAUSE','перерыв'],['FREIZEIT','конец рабочего дня']]},
-tr:{dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen dilinize dokunun.',title:'Çalışma saatini kaydetme',lead:'Maaşınız bu saatlere göre hesaplanır.',
+tr:{allN:n=>`${n} adımın hepsini oynat`,dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen dilinize dokunun.',title:'Çalışma saatini kaydetme',lead:'Maaşınız bu saatlere göre hesaplanır.',
  remind:['Her gün: ilk seferden önce <kbd>▶</kbd> Başla, son seferden sonra <kbd>■</kbd> Bitir.','Her gün: ilk seferden önce Başla, son seferden sonra Bitir tuşuna basın.'],
  part1:'Bölüm 1 · Araçta giriş yapma',part2:'Bölüm 2 · Çalışma saatini kaydetme',onlyDrv:'Sadece sürücüler',allP:'Sürücüler ve refakatçiler',
  lang:'Dil',home:'Genel bakış',back:'Geri',next:'İleri',fin:'Bitti',read:'Sesli oku',again:'Tekrar izle',step:(n,m)=>`Adım ${n} / ${m}`,
@@ -400,7 +428,7 @@ tr:{dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen
  open:'Göster',
  g:{FAHRER:'sürücü',ARBEITSZEITEN:'çalışma saatleri','SIE SIND ANGEMELDET':'giriş yaptınız','ARBEIT BEGONNEN':'iş başladı','ARBEIT UNTERBROCHEN':'iş durduruldu','ARBEIT BEENDET':'iş bitti',play:'Başla',pause:'Mola',stop:'Bitir'},
  st:[['ARBEIT','süre işliyor'],['PAUSE','mola'],['FREIZEIT','mesai bitti']]},
-ar:{dir:'rtl',name:'العربية',de:'Arabisch',pick:'اختر اللغة',pickLead:'يرجى الضغط على لغتك.',title:'تسجيل وقت العمل',lead:'يُحسب راتبك حسب هذه الأوقات.',
+ar:{allN:n=>`تشغيل كل الخطوات (${n})`,dir:'rtl',name:'العربية',de:'Arabisch',pick:'اختر اللغة',pickLead:'يرجى الضغط على لغتك.',title:'تسجيل وقت العمل',lead:'يُحسب راتبك حسب هذه الأوقات.',
  remind:['كل يوم: قبل الرحلة الأولى <kbd>▶</kbd> بدء، وبعد الرحلة الأخيرة <kbd>■</kbd> إنهاء.','كل يوم: قبل الرحلة الأولى اضغط على بدء، وبعد الرحلة الأخيرة اضغط على إنهاء.'],
  part1:'الجزء 1 · تسجيل الدخول في المركبة',part2:'الجزء 2 · تسجيل وقت العمل',onlyDrv:'للسائقين فقط',allP:'السائقون والمرافقون',
  lang:'اللغة',home:'نظرة عامة',back:'رجوع',next:'التالي',fin:'تم',read:'استمع',again:'شاهد مرة أخرى',step:(n,m)=>`الخطوة ${n} من ${m}`,
@@ -519,9 +547,16 @@ const SPK='<svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor"
 const PHN='<svg viewBox="0 0 24 24" width="26" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
 const callBtn=Ln=>`<span class="call">${PHN}<span class="ct">${esc(Ln.callTxt)}<small dir="ltr">${PHONE}</small></span></span>`; /* nur Text, kein Anruf-Link: Tablets können nicht telefonieren (Tobias, 15.12.) */
 const HOMEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg>',GLOBEI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg>';
-function top(){const t=$('topr');t.innerHTML='';if(S.view==='lang')return;
- const mk=(ic,txt,fn)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.innerHTML=ic;const sp=document.createElement('span');sp.textContent=txt;b.append(sp);b.onclick=fn;t.append(b)};
- if(S.view!=='home')mk(HOMEI,L().home,()=>go('home'));mk(GLOBEI,L().name,()=>go('lang'));}
+const SUNI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',MOONI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>';
+/* Hell/Dunkel: startet hell, Fahrer können umschalten; Wahl bleibt auf diesem Tablet */
+let theme='light';try{if(localStorage.getItem('sh-theme')==='dark')theme='dark'}catch(e){}
+function applyTheme(){document.documentElement.dataset.theme=theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=theme==='dark'?'#0e0d2e':'#ffffff'}
+applyTheme();
+function top(){const t=$('topr');t.innerHTML='';
+ const mk=(ic,txt,fn,cls)=>{const b=document.createElement('button');b.className='chip'+(cls?' '+cls:'');b.type='button';b.innerHTML=ic;if(txt){const sp=document.createElement('span');sp.textContent=txt;b.append(sp)}b.onclick=fn;t.append(b);return b};
+ if(S.view!=='lang'){if(S.view!=='home')mk(HOMEI,L().home,()=>go('home'));mk(GLOBEI,L().name,()=>go('lang'))}
+ const tb=mk(theme==='dark'?SUNI:MOONI,'',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('sh-theme',theme)}catch(e){}applyTheme();top()},'theme');
+ tb.setAttribute('aria-label',theme==='dark'?'Hell / Light':'Dunkel / Dark');tb.title=tb.getAttribute('aria-label');}
 function go(v,flow){S.view=v;S.auto=false;autoTok++;if(flow){S.flow=flow;S.i=0}stopVoice();render();scrollTo(0,0)}
 const tile=(Ln,k)=>`<button type="button" class="task" style="--c:${COL[k]}" data-f="${k}"><span class="ic">${ICON[k]}</span><b>${Ln.tasks[k][0]}</b><small>${Ln.tasks[k][1]}</small></button>`;
 function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de';document.documentElement.dir=L().dir;top();const m=$('main');
@@ -548,24 +583,23 @@ function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de'
  const done=last&&st.end?`<div class="success" style="--c:${c}"><span class="ok" style="--c:${c}">✓</span><span>${Ln.s.shows(st.end,Ln.g[st.end])[0]}</span><small>${esc(Ln.noTick)} <a href="#" id="tofaq">${esc(Ln.helpLink)}</a></small></div>`:'';
  const e=S.flow==='fehler'?`<p class="gloss">${esc(Ln.err[st.e].why)}</p>`:'';
  m.innerHTML=`<div class="flow" style="--c:${c}"><div class="stage"><div class="dev" id="dev"><div class="scr" id="scr"></div><div class="rd" id="rd">${WAVES}<span>webfleet</span></div><div class="tap" id="tap"></div><div class="card" id="card"><i></i><em></em></div></div><button type="button" class="replay" id="rp" hidden><span aria-hidden="true">↻</span>${Ln.again}</button></div>
- <div class="txt"><div><div class="stepno">${esc(Ln.tasks[S.flow][0])} · ${Ln.step(S.i+1,n)} ${badge}</div><div class="prog">${fl.map((_,j)=>`<i class="${j<=S.i?'on':''}"></i>`).join('')}</div></div>
+ <div class="txt"><div class="thead"><div class="stepno"><span>${esc(Ln.tasks[S.flow][0])} · ${Ln.step(S.i+1,n)}</span><button type="button" class="b small readbtn" id="rd-a">${SPK}${Ln.read}</button></div><div class="prog">${fl.map((_,j)=>`<i class="${j<=S.i?'on':''}"></i>`).join('')}</div></div>
  <p class="say${html.replace(/<[^>]+>/g,'').length>64?' long':''}">${html}</p>${e}${g?`<p class="gloss">${esc(g)}</p>`:''}
  ${objs}
  ${st.stat?`<div class="when">${Ln.st.map(([w,d])=>`<div><b>${w}</b> = ${esc(d)}</div>`).join('')}</div>`:''}
  ${aft}${done}
- ${S.i===0&&Ln.tasks[S.flow]&&S.flow!=='fehler'?`<div class="when">${esc(Ln.tasks[S.flow][1])}</div>`:''}
- <div class="row"><button type="button" class="b small" id="rd-a">${SPK}${Ln.read}</button><button type="button" class="b small auto" id="au">${S.auto?'❚❚ '+esc(Ln.stopAuto):'▶ '+esc(Ln.auto)}</button></div>
- <div class="nav"><button type="button" class="b" id="bk">${S.i===0?Ln.home:Ln.back}</button><button type="button" class="b main" id="nx">${last?Ln.fin:Ln.next} ${last?'':(Ln.dir==='rtl'?'←':'→')}</button></div>
- ${last&&S.flow!=='status'?`<p class="hint">${esc(Ln.help)} ${callBtn(Ln)}</p>`:''}</div></div>`;
+ ${last&&S.flow!=='status'?`<p class="hint">${esc(Ln.help)} ${callBtn(Ln)}</p>`:''}
+ <div class="nav"><button type="button" class="b" id="bk"${S.i===0?' style="visibility:hidden" tabindex="-1" aria-hidden="true"':''}>${Ln.dir==='rtl'?'→':'←'} ${Ln.back}</button><button type="button" class="b auto" id="au">${S.auto?'❚❚ '+esc(Ln.stopAuto):'▶ '+esc(Ln.allN(n))}</button><button type="button" class="b main" id="nx">${last?Ln.fin:Ln.next} ${last?'':(Ln.dir==='rtl'?'←':'→')}</button></div>
+</div></div>`;
  $('rd-a').onclick=()=>speak(said);
- $('au').onclick=()=>{if(S.auto){S.auto=false;autoTok++;stopVoice();clearTimeout(timer);$('au').textContent='▶ '+Ln.auto;if($('rp'))$('rp').hidden=false}else{S.auto=true;render()}};
+ $('au').onclick=()=>{if(S.auto){S.auto=false;autoTok++;stopVoice();clearTimeout(timer);$('au').textContent='▶ '+Ln.allN(n);if($('rp'))$('rp').hidden=false}else{S.auto=true;S.i=0;stopVoice();render()}};
  $('rp').onclick=()=>play(st.fr);
  if($('tofaq'))$('tofaq').onclick=ev=>{ev.preventDefault();go('faq')};
  $('bk').onclick=()=>{S.auto=false;autoTok++;if(S.i===0)go('home');else{S.i--;stopVoice();render()}};
  $('nx').onclick=()=>{S.auto=false;autoTok++;if(last)go('home');else{S.i++;stopVoice();render()}};
  if(S.auto){const tok=++autoTok;let a=false,b=false;
   const adv=()=>{if(tok!==autoTok||!S.auto||!a||!b)return;setTimeout(()=>{if(tok!==autoTok||!S.auto)return;poke();
-   if(last){S.auto=false;if($('au'))$('au').textContent='▶ '+Ln.auto;if($('rp'))$('rp').hidden=false}else{S.i++;render()}},900)};
+   if(last){S.auto=false;if($('au'))$('au').textContent='▶ '+Ln.allN(n);if($('rp'))$('rp').hidden=false}else{S.i++;render()}},900)};
   play(st.fr,()=>{a=true;adv()});speak(said,()=>{b=true;adv()});}
  else play(st.fr);}
 
@@ -573,6 +607,9 @@ function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de'
 const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(S.view!=='lang'){S.lang=null;go('lang')}},600000)};
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,poke));
 poke();render();
+/* Bildschirm bleibt an, solange die Hilfe benutzt wird; auf der Sprachwahl (nach 10 Min.) darf er wieder ausgehen */
+let wl=null;async function keepAwake(){try{if(S.view!=='lang'&&document.visibilityState==='visible'&&'wakeLock' in navigator){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}else if(wl){await wl.release();wl=null}}catch(e){wl=null}}
+const _render=render;render=function(){_render();keepAwake()};document.addEventListener('visibilitychange',keepAwake);
 /* offline: keeps the page and the voice files on the device after the first visit (works on a normal web address) */
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
