@@ -332,6 +332,10 @@ main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 @media(min-width:1000px){.dsteps>.ds{margin:16px 0 8px}}
 .dayhd{margin-bottom:12px}
 @media(max-width:999px){.dsteps{grid-template-columns:1fr}.multi::after,.dsteps>.ds:first-child::after,.multi>.ds:first-of-type::after{display:none}}
+/* jede Kachel für sich mittig (Karla 18.12.) */
+.task{align-content:center}
+.task b{justify-content:flex-start}
+.ds b{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -373,8 +377,8 @@ de:{helpHome:"Hat etwas nicht geklappt?",multi:"Nur bei mehreren Touren",devLab:
   {no:'Zwischen Touren nichts gedrückt',yes:'Zwischen zwei Touren <kbd>❚❚</kbd> Pause, danach wieder <kbd>▶</kbd> Beginnen.',why:'So stimmt die Zeit für jede Tour.',say:'Fehler: Zwischen Touren nichts gedrückt. Richtig: Zwischen zwei Touren Pause, danach wieder Beginnen. So stimmt die Zeit für jede Tour.'}],
  errNo:'Fehler',errYes:'Richtig',
  faq:[{q:'Fahrzeug gewechselt?',a:'Fahrer: im neuen Fahrzeug neu anmelden (Teil 1). Sonst nichts tun, die Zeit läuft weiter.',go:'login',say:'Fahrzeug gewechselt? Fahrer: im neuen Fahrzeug neu anmelden. Sonst nichts tun, die Zeit läuft weiter.'},
-  {q:'Stempeln vergessen oder falsche Taste gedrückt?',a:'Bitte sofort die Disposition anrufen.',call:1,say:'Stempeln vergessen oder falsche Taste gedrückt? Bitte sofort die Disposition anrufen.'},
-  {q:'Gerät reagiert nicht oder liest den Führerschein bzw. Anhänger nicht?',a:'Bitte sofort die Disposition anrufen.',call:1,say:'Das Gerät reagiert nicht oder liest den Führerschein oder Anhänger nicht? Bitte sofort die Disposition anrufen.'},
+  {q:'Stempeln vergessen oder falsche Taste gedrückt?',a:'Bitte die Disposition anrufen.',call:1,say:'Stempeln vergessen oder falsche Taste gedrückt? Bitte die Disposition anrufen.'},
+  {q:'Gerät reagiert nicht oder liest den Führerschein bzw. Anhänger nicht?',a:'Bitte die Disposition anrufen.',call:1,say:'Das Gerät reagiert nicht oder liest den Führerschein oder Anhänger nicht? Bitte die Disposition anrufen.'},
   {q:'Nicht sicher, ob Ihre Zeit läuft?',a:'Am Gerät den Status prüfen.',go:'status',say:'Nicht sicher, ob Ihre Zeit läuft? Prüfen Sie am Gerät Ihren Status.'}],
  open:'Zeigen',
  g:{FAHRER:'',ARBEITSZEITEN:'',play:'Beginnen',pause:'Pause',stop:'Beenden'},
@@ -402,8 +406,8 @@ en:{helpHome:"Something went wrong?",multi:"Only with several trips",devLab:"You
   {no:'Pressed nothing between trips',yes:'Between two trips <kbd>❚❚</kbd> Break, then <kbd>▶</kbd> Start again.',why:'This way the time is right for every trip.',say:'Mistake: pressed nothing between trips. Right: between two trips press Break, then Start again. This way the time is right for every trip.'}],
  errNo:'Mistake',errYes:'Right',
  faq:[{q:'Changed vehicle?',a:'Drivers: sign in again in the new vehicle (Part 1). Nothing else to do, your time keeps running.',go:'login',say:'Changed vehicle? Drivers: sign in again in the new vehicle. Nothing else to do, your time keeps running.'},
-  {q:'Forgot to clock or pressed the wrong button?',a:'Please call dispatch straight away.',call:1,say:'Forgot to clock, or pressed the wrong button? Please call dispatch straight away.'},
-  {q:'Device does not respond or does not read your licence or tag?',a:'Please call dispatch straight away.',call:1,say:'The device does not respond, or does not read your licence or tag? Please call dispatch straight away.'},
+  {q:'Forgot to clock or pressed the wrong button?',a:'Please call dispatch.',call:1,say:'Forgot to clock, or pressed the wrong button? Please call dispatch.'},
+  {q:'Device does not respond or does not read your licence or tag?',a:'Please call dispatch.',call:1,say:'The device does not respond, or does not read your licence or tag? Please call dispatch.'},
   {q:'Not sure if your time is running?',a:'Check your status on the device.',go:'status',say:'Not sure if your time is running? Check your status on the device.'}],
  open:'Show me',
  g:{FAHRER:'driver',ARBEITSZEITEN:'working times','SIE SIND ANGEMELDET':'you are signed in','ARBEIT BEGONNEN':'work started','ARBEIT UNTERBROCHEN':'work paused','ARBEIT BEENDET':'work ended',play:'Start',pause:'Break',stop:'End'},
@@ -431,8 +435,8 @@ pl:{helpHome:"Coś nie wyszło?",multi:"Tylko przy kilku kursach",devLab:"Twoje 
   {no:'Między kursami nic nie naciśnięto',yes:'Między dwoma kursami <kbd>❚❚</kbd> Przerwa, potem znowu <kbd>▶</kbd> Rozpocznij.',why:'Dzięki temu czas jest prawidłowy dla każdego kursu.',say:'Błąd: między kursami nic nie naciśnięto. Dobrze: między dwoma kursami naciśnij Przerwa, potem znowu Rozpocznij. Dzięki temu czas jest prawidłowy dla każdego kursu.'}],
  errNo:'Błąd',errYes:'Dobrze',
  faq:[{q:'Zmiana pojazdu?',a:'Kierowcy: zaloguj się ponownie w nowym pojeździe (część 1). Nic więcej, czas leci dalej.',go:'login',say:'Zmiana pojazdu? Kierowcy: zaloguj się ponownie w nowym pojeździe. Nic więcej, czas leci dalej.'},
-  {q:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk?',a:'Natychmiast zadzwoń do dyspozytora.',call:1,say:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk? Natychmiast zadzwoń do dyspozytora.'},
-  {q:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka?',a:'Natychmiast zadzwoń do dyspozytora.',call:1,say:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka? Natychmiast zadzwoń do dyspozytora.'},
+  {q:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk?',a:'Zadzwoń do dyspozytora.',call:1,say:'Zapomniałeś zarejestrować czas albo nacisnąłeś zły przycisk? Zadzwoń do dyspozytora.'},
+  {q:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka?',a:'Zadzwoń do dyspozytora.',call:1,say:'Urządzenie nie reaguje albo nie czyta prawa jazdy lub breloka? Zadzwoń do dyspozytora.'},
   {q:'Nie wiesz, czy twój czas leci?',a:'Sprawdź status na urządzeniu.',go:'status',say:'Nie wiesz, czy twój czas leci? Sprawdź status na urządzeniu.'}],
  open:'Pokaż',
  g:{FAHRER:'kierowca',ARBEITSZEITEN:'czas pracy','SIE SIND ANGEMELDET':'jesteś zalogowany','ARBEIT BEGONNEN':'praca rozpoczęta','ARBEIT UNTERBROCHEN':'praca przerwana','ARBEIT BEENDET':'praca zakończona',play:'Rozpocznij',pause:'Przerwa',stop:'Zakończ'},
@@ -460,8 +464,8 @@ ru:{helpHome:"Что-то не получилось?",multi:"Только есл
   {no:'Между поездками ничего не нажали',yes:'Между двумя поездками <kbd>❚❚</kbd> Перерыв, потом снова <kbd>▶</kbd> Начать.',why:'Так время верно для каждой поездки.',say:'Ошибка: между поездками ничего не нажали. Правильно: между двумя поездками нажмите Перерыв, потом снова Начать. Так время верно для каждой поездки.'}],
  errNo:'Ошибка',errYes:'Правильно',
  faq:[{q:'Сменили автомобиль?',a:'Водители: снова войдите в новом автомобиле (часть 1). Больше ничего не нужно, время идёт дальше.',go:'login',say:'Сменили автомобиль? Водители: снова войдите в новом автомобиле. Больше ничего не нужно, время идёт дальше.'},
-  {q:'Забыли отметиться или нажали не ту кнопку?',a:'Сразу позвоните диспетчеру.',call:1,say:'Забыли отметиться или нажали не ту кнопку? Сразу позвоните диспетчеру.'},
-  {q:'Устройство не реагирует или не считывает удостоверение или брелок?',a:'Сразу позвоните диспетчеру.',call:1,say:'Устройство не реагирует или не считывает удостоверение или брелок? Сразу позвоните диспетчеру.'},
+  {q:'Забыли отметиться или нажали не ту кнопку?',a:'Позвоните диспетчеру.',call:1,say:'Забыли отметиться или нажали не ту кнопку? Позвоните диспетчеру.'},
+  {q:'Устройство не реагирует или не считывает удостоверение или брелок?',a:'Позвоните диспетчеру.',call:1,say:'Устройство не реагирует или не считывает удостоверение или брелок? Позвоните диспетчеру.'},
   {q:'Не уверены, идёт ли ваше время?',a:'Проверьте статус на устройстве.',go:'status',say:'Не уверены, идёт ли ваше время? Проверьте статус на устройстве.'}],
  open:'Показать',
  g:{FAHRER:'водитель',ARBEITSZEITEN:'рабочее время','SIE SIND ANGEMELDET':'вы вошли в систему','ARBEIT BEGONNEN':'работа начата','ARBEIT UNTERBROCHEN':'работа прервана','ARBEIT BEENDET':'работа закончена',play:'Начать',pause:'Перерыв',stop:'Закончить'},
@@ -489,8 +493,8 @@ tr:{helpHome:"Bir şey ters mi gitti?",multi:"Sadece birden fazla seferde",devLa
   {no:'Seferler arasında hiçbir şeye basmamak',yes:'İki sefer arasında <kbd>❚❚</kbd> Mola, sonra tekrar <kbd>▶</kbd> Başla.',why:'Böylece her seferin süresi doğru olur.',say:'Hata: seferler arasında hiçbir şeye basmamak. Doğrusu: iki sefer arasında Mola, sonra tekrar Başla tuşuna basın. Böylece her seferin süresi doğru olur.'}],
  errNo:'Hata',errYes:'Doğrusu',
  faq:[{q:'Araç mı değiştirdiniz?',a:'Sürücüler: yeni araçta tekrar giriş yapın (Bölüm 1). Başka bir şey yapmayın, süre işlemeye devam eder.',go:'login',say:'Araç mı değiştirdiniz? Sürücüler: yeni araçta tekrar giriş yapın. Başka bir şey yapmayın, süre işlemeye devam eder.'},
-  {q:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız?',a:'Lütfen hemen dispeçeri arayın.',call:1,say:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız? Lütfen hemen dispeçeri arayın.'},
-  {q:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu?',a:'Lütfen hemen dispeçeri arayın.',call:1,say:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu? Lütfen hemen dispeçeri arayın.'},
+  {q:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız?',a:'Lütfen dispeçeri arayın.',call:1,say:'Kaydetmeyi mi unuttunuz veya yanlış tuşa mı bastınız? Lütfen dispeçeri arayın.'},
+  {q:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu?',a:'Lütfen dispeçeri arayın.',call:1,say:'Cihaz tepki vermiyor veya ehliyeti ya da anahtarlığı okumuyor mu? Lütfen dispeçeri arayın.'},
   {q:'Sürenizin işleyip işlemediğinden emin değil misiniz?',a:'Cihazda durumunuzu kontrol edin.',go:'status',say:'Sürenizin işleyip işlemediğinden emin değil misiniz? Cihazda durumunuzu kontrol edin.'}],
  open:'Göster',
  g:{FAHRER:'sürücü',ARBEITSZEITEN:'çalışma saatleri','SIE SIND ANGEMELDET':'giriş yaptınız','ARBEIT BEGONNEN':'iş başladı','ARBEIT UNTERBROCHEN':'iş durduruldu','ARBEIT BEENDET':'iş bitti',play:'Başla',pause:'Mola',stop:'Bitir'},
@@ -518,8 +522,8 @@ ar:{helpHome:"هل حدثت مشكلة؟",multi:"فقط عند وجود عدة �
   {no:'عدم الضغط على أي شيء بين الرحلات',yes:'بين رحلتين <kbd>❚❚</kbd> استراحة، ثم <kbd>▶</kbd> بدء من جديد.',why:'هكذا يكون الوقت صحيحًا لكل رحلة.',say:'خطأ: عدم الضغط على أي شيء بين الرحلات. الصحيح: بين رحلتين اضغط على استراحة، ثم على بدء من جديد. هكذا يكون الوقت صحيحًا لكل رحلة.'}],
  errNo:'خطأ',errYes:'الصحيح',
  faq:[{q:'هل غيّرت المركبة؟',a:'السائقون: سجّلوا الدخول من جديد في المركبة الجديدة (الجزء 1). لا شيء غير ذلك، الوقت يستمر.',go:'login',say:'هل غيّرت المركبة؟ السائقون: سجّلوا الدخول من جديد في المركبة الجديدة. لا شيء غير ذلك، الوقت يستمر.'},
-  {q:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟',a:'اتصل فورًا بمكتب التنسيق.',call:1,say:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟ اتصل فورًا بمكتب التنسيق.'},
-  {q:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟',a:'اتصل فورًا بمكتب التنسيق.',call:1,say:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟ اتصل فورًا بمكتب التنسيق.'},
+  {q:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟',a:'اتصل بمكتب التنسيق.',call:1,say:'نسيت التسجيل أو ضغطت زرًا خاطئًا؟ اتصل بمكتب التنسيق.'},
+  {q:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟',a:'اتصل بمكتب التنسيق.',call:1,say:'الجهاز لا يستجيب أو لا يقرأ الرخصة أو الميدالية؟ اتصل بمكتب التنسيق.'},
   {q:'لست متأكدًا هل يُحتسب وقتك؟',a:'تحقق من حالتك على الجهاز.',go:'status',say:'لست متأكدًا هل يُحتسب وقتك؟ تحقق من حالتك على الجهاز.'}],
  open:'اعرض',
  g:{FAHRER:'سائق',ARBEITSZEITEN:'أوقات العمل','SIE SIND ANGEMELDET':'تم تسجيل دخولك','ARBEIT BEGONNEN':'بدأ العمل','ARBEIT UNTERBROCHEN':'توقف العمل مؤقتًا','ARBEIT BEENDET':'انتهى العمل',play:'بدء',pause:'استراحة',stop:'إنهاء'},
@@ -647,7 +651,6 @@ function evenRows(){const groups=[[...document.querySelectorAll('#main .task')],
  for(const els of groups){els.forEach(e=>{e.querySelectorAll('b,small').forEach(x=>x.style.minHeight='')});
   const rows={};els.forEach(e=>{const t=Math.round(e.getBoundingClientRect().top/8);(rows[t]=rows[t]||[]).push(e)});
   Object.values(rows).forEach(r=>{for(const sel of ['b','small']){const xs=r.map(e=>e.querySelector(sel)).filter(Boolean);const h=Math.max(...xs.map(x=>x.getBoundingClientRect().height));xs.forEach(x=>x.style.minHeight=h+'px')}})}}
-addEventListener('resize',()=>{if(S.view==='home')evenRows()});
 function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de';document.documentElement.dir=L().dir;top();const m=$('main');
  if(S.view==='lang'){m.innerHTML=`<h1>${T.de.pick} · ${T.en.pick}</h1><p class="lead">${Object.keys(T).filter(k=>k!=='de'&&k!=='en').map(k=>`<span dir="${T[k].dir}" lang="${k}">${T[k].pick}</span>`).join(' · ')}</p><div class="langs">${Object.keys(T).map(k=>`<button type="button" class="lang" data-l="${k}"><span class="code" aria-hidden="true">${k.toUpperCase()}</span><span class="nm"><span dir="${T[k].dir}" lang="${k}">${T[k].name}</span><small>${T[k].de}</small></span></button>`).join('')}</div>`;
   m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;go('home')});return}
@@ -662,7 +665,6 @@ function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de'
   <div><div class="part">${esc(Ln.helpHome)}</div><div class="tasks">${SHOW_FEHLER?tile(Ln,'fehler'):''}${tile(Ln,'faq')}</div></div></div>
   <div class="part">${Ln.part2} <span class="badge all">${Ln.allP}</span><span class="own">${esc(Ln.own)}</span></div><div class="tasks four">${['start','pause','end','status'].map(k=>tile(Ln,k)).join('')}</div>`;
   $('rd-h').onclick=()=>speak(Ln.daySay);
-  evenRows();
   m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='faq'?go('faq'):go('flow',b.dataset.f));return}
  if(S.view==='faq'){
   m.innerHTML=`<h1>${Ln.tasks.faq[0]}</h1><div class="faq">${Ln.faq.map((f,j)=>`<div class="q"><b>${esc(f.q)}</b><p>${esc(f.a)}</p><div class="row">${f.call?callBtn(Ln):''}${f.go?`<button type="button" class="b small" data-go="${f.go}">${esc(Ln.open)}: ${esc(Ln.tasks[f.go][0])} ${Ln.dir==='rtl'?'←':'→'}</button>`:''}<button type="button" class="b small" data-say="${j}">${SPK}${Ln.read}</button></div></div>`).join('')}</div>`;
