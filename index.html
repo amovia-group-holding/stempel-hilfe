@@ -75,7 +75,7 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.01em;margi
 .rd{position:absolute;top:0;bottom:0;right:0;width:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10%;color:#9aa2ab}
 .rd svg{width:56%}
 .rd span{font:700 clamp(9px,1.6vw,12px) system-ui,sans-serif;color:#cfd4da}
-.rd.beep svg{color:#5fd18b;filter:drop-shadow(0 0 6px #5fd18b)}
+.rd.beep::after{content:"";position:absolute;left:50%;top:38%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(242,183,5,.3);border:3px solid var(--focus);animation:tap 1s ease-out forwards}
 .tap{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(242,183,5,.35);border:3px solid var(--focus);opacity:0;pointer-events:none}
 .tap.go{animation:tap 1s ease-out}
 @keyframes tap{0%{opacity:0;transform:scale(1.6)}30%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1)}}
@@ -293,6 +293,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 .dsteps li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-9px;top:50%;width:8px;height:8px;border-top:2.5px solid var(--mute);border-right:2.5px solid var(--mute);transform:translateY(-50%) rotate(45deg);z-index:1}
 [dir=rtl] .dsteps li:not(:last-child)::after{transform:translateY(-50%) rotate(-135deg)}
 @media(max-width:999px){.dsteps{grid-template-columns:1fr 1fr}.dsteps li::after{display:none}.hero{flex-direction:column;align-items:stretch}.devs{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:start}}
+.part{flex-wrap:wrap;row-gap:4px}
 .part .own{font-size:15px;font-weight:600;color:var(--mute)}
 /* Kacheln: Titel und Beschreibung oben bündig */
 .task{align-items:start;align-content:start}
@@ -306,6 +307,31 @@ main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 @media(min-width:1000px){.hero .intro{padding-top:4px}}
 .task small{font-size:14px}
 .dsteps li{align-items:flex-start}
+
+/* ===== 18.12. spät: Kacheln ausgerichtet, Tag-Reihe mit "Nur bei mehreren Touren" ===== */
+.task{align-items:center;align-content:center}
+.task .ic{align-self:center}
+.task b,.task small{display:flex;flex-direction:column;justify-content:flex-start}
+.task b{justify-content:flex-end}
+.ds b{display:flex!important;flex-direction:column;justify-content:flex-end}
+.dsteps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.multi{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;border:2px dashed var(--line);border-radius:14px;padding:14px 6px 6px}
+.mlab{position:absolute;top:-10px;inset-inline-start:12px;background:var(--panel);padding:0 8px;font-size:13px;font-weight:700;color:var(--mute);line-height:18px}
+.ds{display:flex;align-items:center;gap:10px;position:relative;padding:6px 8px;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,transparent)}
+.ds .k{flex:none;width:38px;height:38px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center}
+.ds .k svg{width:20px;height:20px}
+.ds .tx{display:flex;flex-direction:column}
+.ds b{display:block;font-size:18px;color:var(--ink)}
+.ds small{display:block;font-size:14px;color:var(--mute);line-height:1.25}
+.dsteps>.ds:first-child,.multi>.ds:not(:last-child){margin-inline-end:0}
+.dsteps>.ds:first-child::after,.multi>.ds:first-of-type::after,.multi::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-top:2.5px solid var(--mute);border-right:2.5px solid var(--mute);transform:translateY(-50%) rotate(45deg);z-index:1}
+.dsteps>.ds:first-child::after,.multi>.ds:first-of-type::after{inset-inline-end:-11px}
+.multi::after{inset-inline-end:-13px}
+[dir=rtl] .dsteps>.ds:first-child::after,[dir=rtl] .multi>.ds:first-of-type::after,[dir=rtl] .multi::after{transform:translateY(-50%) rotate(-135deg)}
+.day{padding-bottom:12px}
+@media(min-width:1000px){.dsteps>.ds{margin:16px 0 8px}}
+.dayhd{margin-bottom:12px}
+@media(max-width:999px){.dsteps{grid-template-columns:1fr}.multi::after,.dsteps>.ds:first-child::after,.multi>.ds:first-of-type::after{display:none}}
 </style>
 </head>
 <body>
@@ -324,7 +350,7 @@ main{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
 const SHOW_FEHLER=false; /* "Häufige Fehler" vorerst ausgeblendet (Karla, 15.12.) */
 const PHONE='0291 20252055',TEL='tel:+4929120252055';
 const T={
-de:{devLab:"Ihr Gerät im Fahrzeug",devSame:"Webfleet oder TomTom: Die Bedienung ist gleich.",dayLab:"Jeden Arbeitstag tippen Sie am Gerät auf:",day:[["Beginnen", "vor der ersten Tour"], ["Pause", "zwischen zwei Touren"], ["Beginnen", "wenn die nächste Tour beginnt"], ["Beenden", "nach der letzten Tour"]],daySay:"Jeden Arbeitstag am Gerät: Vor der ersten Tour tippen Sie auf Beginnen. Zwischen zwei Touren tippen Sie auf Pause. Wenn die nächste Tour beginnt, tippen Sie wieder auf Beginnen. Nach der letzten Tour tippen Sie auf Beenden.",own:"jeder mit eigenem Führerschein bzw. Anhänger",allN:n=>`Alle ${n} Schritte abspielen`,dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'Automatisch abspielen',stopAuto:'Anhalten',pick:'Sprache wählen',pickLead:'Bitte tippen Sie auf Ihre Sprache.',title:'Arbeitszeit stempeln',lead:"So erfassen Sie Ihre Arbeitszeit richtig am Gerät im Fahrzeug. Ihr Lohn wird nach diesen Zeiten berechnet.",
+de:{helpHome:"Hat etwas nicht geklappt?",multi:"Nur bei mehreren Touren",devLab:"Ihr Gerät im Fahrzeug",devSame:"Webfleet oder TomTom: Die Bedienung ist gleich.",dayLab:"Jeden Arbeitstag tippen Sie am Gerät auf:",day:[["Beginnen", "vor der ersten Tour"], ["Pause", "zwischen zwei Touren"], ["Beginnen", "wenn die nächste Tour beginnt"], ["Beenden", "nach der letzten Tour"]],daySay:"Jeden Arbeitstag am Gerät: Vor der ersten Tour tippen Sie auf Beginnen. Nur wenn Sie mehrere Touren haben: Zwischen zwei Touren tippen Sie auf Pause, und wenn die nächste Tour beginnt, wieder auf Beginnen. Nach der letzten Tour tippen Sie auf Beenden.",own:"jeder mit eigenem Führerschein bzw. Anhänger",allN:n=>`Alle ${n} Schritte abspielen`,dir:'ltr',name:'Deutsch',de:'Deutsch',callTxt:'Disposition anrufen:',auto:'Automatisch abspielen',stopAuto:'Anhalten',pick:'Sprache wählen',pickLead:'Bitte tippen Sie auf Ihre Sprache.',title:'Arbeitszeit stempeln',lead:"So erfassen Sie Ihre Arbeitszeit richtig am Gerät im Fahrzeug. Ihr Lohn wird nach diesen Zeiten berechnet.",
  remind:['Jeden Tag: vor der ersten Tour <kbd>▶</kbd> Beginnen, nach der letzten Tour <kbd>■</kbd> Beenden.','Jeden Tag: vor der ersten Tour Beginnen, nach der letzten Tour Beenden.'],
  part1:'Teil 1 · Im Fahrzeug anmelden',part2:'Teil 2 · Arbeitszeit stempeln',onlyDrv:'Nur Fahrer',allP:'Fahrer und Begleitung',
  lang:'Sprache',home:'Übersicht',back:'Zurück',next:'Weiter',fin:'Fertig',read:'Vorlesen',again:'Nochmal ansehen',step:(n,m)=>`Schritt ${n} von ${m}`,
@@ -340,7 +366,7 @@ de:{devLab:"Ihr Gerät im Fahrzeug",devSame:"Webfleet oder TomTom: Die Bedienung
   stat:['<kbd>MEIN STATUS</kbd> antippen.','Mein Status antippen.'],
   stat2:['Das Gerät zeigt Ihren Status.','Das Gerät zeigt Ihren Status. Arbeit heißt: Zeit läuft. Pause heißt: Pause läuft. Freizeit heißt: Feierabend.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd>',menuAz:'<kbd>ARBEITSZEITEN</kbd>',btns:'die Tasten <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> und <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd>',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> oder <kbd>FREIZEIT</kbd>'},
- noTick:'Kein Häkchen zu sehen?',
+ noTick:'Diese Meldung erscheint nicht?',
  err:[{no:'Beginnen vergessen',yes:'Vor der ersten Tour immer <kbd>▶</kbd> Beginnen.',why:'Ohne Beginnen wird keine Arbeitszeit erfasst.',say:'Fehler: Beginnen vergessen. Richtig: Vor der ersten Tour immer Beginnen. Ohne Beginnen wird keine Arbeitszeit erfasst.'},
   {no:'Beenden vergessen',yes:'Nach der letzten Tour immer <kbd>■</kbd> Beenden.',why:'Sonst läuft die Zeit über Nacht weiter.',say:'Fehler: Beenden vergessen. Richtig: Nach der letzten Tour immer Beenden. Sonst läuft die Zeit über Nacht weiter.'},
   {no:'Pause statt Beenden gedrückt',yes:'<kbd>❚❚</kbd> Pause nur zwischen Touren. Nach der letzten Tour: <kbd>■</kbd> Beenden.',why:'Pause ist nicht Feierabend.',say:'Fehler: Pause statt Beenden gedrückt. Richtig: Pause nur zwischen Touren. Nach der letzten Tour: Beenden. Pause ist nicht Feierabend.'},
@@ -353,7 +379,7 @@ de:{devLab:"Ihr Gerät im Fahrzeug",devSame:"Webfleet oder TomTom: Die Bedienung
  open:'Zeigen',
  g:{FAHRER:'',ARBEITSZEITEN:'',play:'Beginnen',pause:'Pause',stop:'Beenden'},
  st:[['ARBEIT','Zeit läuft'],['PAUSE','Pause läuft'],['FREIZEIT','Feierabend']]},
-en:{devLab:"Your device in the vehicle",devSame:"Webfleet or TomTom: both work the same way.",dayLab:"Every working day, tap on the device:",day:[["Start", "before the first trip"], ["Break", "between two trips"], ["Start", "when the next trip begins"], ["End", "after the last trip"]],daySay:"Every working day on the device: before the first trip, tap Start. Between two trips, tap Break. When the next trip begins, tap Start again. After the last trip, tap End.",own:"everyone with their own licence or tag",allN:n=>`Play all ${n} steps`,dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play automatically',stopAuto:'Stop',pick:'Choose language',pickLead:'Please tap your language.',title:'Clock your working time',lead:"How to record your working time correctly on the device in the vehicle. Your pay is calculated from these times.",
+en:{helpHome:"Something went wrong?",multi:"Only with several trips",devLab:"Your device in the vehicle",devSame:"Webfleet or TomTom: both work the same way.",dayLab:"Every working day, tap on the device:",day:[["Start", "before the first trip"], ["Break", "between two trips"], ["Start", "when the next trip begins"], ["End", "after the last trip"]],daySay:"Every working day on the device: before the first trip, tap Start. Only if you have several trips: between two trips, tap Break, and when the next trip begins, tap Start again. After the last trip, tap End.",own:"everyone with their own licence or tag",allN:n=>`Play all ${n} steps`,dir:'ltr',name:'English',de:'Englisch',callTxt:'Call dispatch:',auto:'Play automatically',stopAuto:'Stop',pick:'Choose language',pickLead:'Please tap your language.',title:'Clock your working time',lead:"How to record your working time correctly on the device in the vehicle. Your pay is calculated from these times.",
  remind:['Every day: before the first trip <kbd>▶</kbd> Start, after the last trip <kbd>■</kbd> End.','Every day: before the first trip, press Start. After the last trip, press End.'],
  part1:'Part 1 · Sign in to the vehicle',part2:'Part 2 · Clock your working time',onlyDrv:'Drivers only',allP:'Drivers and escorts',
  lang:'Language',home:'Overview',back:'Back',next:'Next',fin:'Done',read:'Read aloud',again:'Watch again',step:(n,m)=>`Step ${n} of ${m}`,
@@ -369,7 +395,7 @@ en:{devLab:"Your device in the vehicle",devSame:"Webfleet or TomTom: both work t
   stat:['Tap <kbd>MEIN STATUS</kbd>.','Tap My status.'],
   stat2:['The device shows your status.','The device shows your status. Arbeit means: time is running. Pause means: break is running. Freizeit means: finished for the day.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd> (driver)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (working times)',btns:'the buttons <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> and <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (please scan your ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> or <kbd>FREIZEIT</kbd>'},
- noTick:'No tick on the screen?',
+ noTick:'This message does not appear?',
  err:[{no:'Forgot to start',yes:'Before the first trip, always <kbd>▶</kbd> Start.',why:'Without Start, no working time is recorded.',say:'Mistake: forgot to start. Right: before the first trip, always press Start. Without Start, no working time is recorded.'},
   {no:'Forgot to end',yes:'After the last trip, always <kbd>■</kbd> End.',why:'Otherwise the time keeps running overnight.',say:'Mistake: forgot to end. Right: after the last trip, always press End. Otherwise the time keeps running overnight.'},
   {no:'Pressed Break instead of End',yes:'<kbd>❚❚</kbd> Break only between trips. After the last trip: <kbd>■</kbd> End.',why:'A break is not the end of the day.',say:'Mistake: pressed Break instead of End. Right: Break only between trips. After the last trip, press End. A break is not the end of the day.'},
@@ -382,7 +408,7 @@ en:{devLab:"Your device in the vehicle",devSame:"Webfleet or TomTom: both work t
  open:'Show me',
  g:{FAHRER:'driver',ARBEITSZEITEN:'working times','SIE SIND ANGEMELDET':'you are signed in','ARBEIT BEGONNEN':'work started','ARBEIT UNTERBROCHEN':'work paused','ARBEIT BEENDET':'work ended',play:'Start',pause:'Break',stop:'End'},
  st:[['ARBEIT','time is running'],['PAUSE','break is running'],['FREIZEIT','finished for the day']]},
-pl:{devLab:"Twoje urządzenie w pojeździe",devSame:"Webfleet albo TomTom: obsługa jest taka sama.",dayLab:"Każdego dnia pracy naciśnij na urządzeniu:",day:[["Rozpocznij", "przed pierwszym kursem"], ["Przerwa", "między dwoma kursami"], ["Rozpocznij", "gdy zaczyna się następny kurs"], ["Zakończ", "po ostatnim kursie"]],daySay:"Każdego dnia pracy na urządzeniu: przed pierwszym kursem naciśnij Rozpocznij. Między dwoma kursami naciśnij Przerwa. Gdy zaczyna się następny kurs, naciśnij znowu Rozpocznij. Po ostatnim kursie naciśnij Zakończ.",own:"każdy własnym prawem jazdy lub brelokiem",allN:n=>`Odtwórz wszystkie ${n} ${n<5?'kroki':'kroków'}`,dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotknij swojego języka.',title:'Rejestracja czasu pracy',lead:"Tak prawidłowo rejestrujesz czas pracy na urządzeniu w pojeździe. Twoje wynagrodzenie jest obliczane na podstawie tych czasów.",
+pl:{helpHome:"Coś nie wyszło?",multi:"Tylko przy kilku kursach",devLab:"Twoje urządzenie w pojeździe",devSame:"Webfleet albo TomTom: obsługa jest taka sama.",dayLab:"Każdego dnia pracy naciśnij na urządzeniu:",day:[["Rozpocznij", "przed pierwszym kursem"], ["Przerwa", "między dwoma kursami"], ["Rozpocznij", "gdy zaczyna się następny kurs"], ["Zakończ", "po ostatnim kursie"]],daySay:"Każdego dnia pracy na urządzeniu: przed pierwszym kursem naciśnij Rozpocznij. Tylko jeśli masz kilka kursów: między dwoma kursami naciśnij Przerwa, a gdy zaczyna się następny kurs, znowu naciśnij Rozpocznij. Po ostatnim kursie naciśnij Zakończ.",own:"każdy własnym prawem jazdy lub brelokiem",allN:n=>`Odtwórz wszystkie ${n} ${n<5?'kroki':'kroków'}`,dir:'ltr',name:'Polski',de:'Polnisch',pick:'Wybierz język',pickLead:'Dotknij swojego języka.',title:'Rejestracja czasu pracy',lead:"Tak prawidłowo rejestrujesz czas pracy na urządzeniu w pojeździe. Twoje wynagrodzenie jest obliczane na podstawie tych czasów.",
  remind:['Codziennie: przed pierwszym kursem <kbd>▶</kbd> Rozpocznij, po ostatnim kursie <kbd>■</kbd> Zakończ.','Codziennie: przed pierwszym kursem naciśnij Rozpocznij, po ostatnim kursie naciśnij Zakończ.'],
  part1:'Część 1 · Logowanie w pojeździe',part2:'Część 2 · Rejestracja czasu pracy',onlyDrv:'Tylko kierowcy',allP:'Kierowcy i opiekunowie',
  lang:'Język',home:'Przegląd',back:'Wstecz',next:'Dalej',fin:'Gotowe',read:'Czytaj na głos',again:'Zobacz ponownie',step:(n,m)=>`Krok ${n} z ${m}`,
@@ -398,7 +424,7 @@ pl:{devLab:"Twoje urządzenie w pojeździe",devSame:"Webfleet albo TomTom: obsł
   stat:['Dotknij <kbd>MEIN STATUS</kbd>.','Dotknij przycisku Mój status.'],
   stat2:['Urządzenie pokazuje twój status.','Urządzenie pokazuje twój status: czas leci, przerwa albo koniec pracy.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd> (kierowca)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (czas pracy)',btns:'przyciski <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> i <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (proszę zeskanować identyfikator)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> lub <kbd>FREIZEIT</kbd>'},
- noTick:'Nie widać znaczka ✓?',
+ noTick:'Ten komunikat się nie pojawia?',
  err:[{no:'Zapomniano rozpocząć',yes:'Przed pierwszym kursem zawsze <kbd>▶</kbd> Rozpocznij.',why:'Bez rozpoczęcia czas pracy nie jest rejestrowany.',say:'Błąd: zapomniano rozpocząć. Dobrze: przed pierwszym kursem zawsze naciśnij Rozpocznij. Bez tego czas pracy nie jest rejestrowany.'},
   {no:'Zapomniano zakończyć',yes:'Po ostatnim kursie zawsze <kbd>■</kbd> Zakończ.',why:'Inaczej czas leci dalej przez całą noc.',say:'Błąd: zapomniano zakończyć. Dobrze: po ostatnim kursie zawsze naciśnij Zakończ. Inaczej czas leci dalej przez całą noc.'},
   {no:'Naciśnięto Przerwa zamiast Zakończ',yes:'<kbd>❚❚</kbd> Przerwa tylko między kursami. Po ostatnim kursie: <kbd>■</kbd> Zakończ.',why:'Przerwa to nie koniec pracy.',say:'Błąd: naciśnięto Przerwa zamiast Zakończ. Dobrze: przerwa tylko między kursami. Po ostatnim kursie naciśnij Zakończ. Przerwa to nie koniec pracy.'},
@@ -411,7 +437,7 @@ pl:{devLab:"Twoje urządzenie w pojeździe",devSame:"Webfleet albo TomTom: obsł
  open:'Pokaż',
  g:{FAHRER:'kierowca',ARBEITSZEITEN:'czas pracy','SIE SIND ANGEMELDET':'jesteś zalogowany','ARBEIT BEGONNEN':'praca rozpoczęta','ARBEIT UNTERBROCHEN':'praca przerwana','ARBEIT BEENDET':'praca zakończona',play:'Rozpocznij',pause:'Przerwa',stop:'Zakończ'},
  st:[['ARBEIT','czas leci'],['PAUSE','przerwa'],['FREIZEIT','koniec pracy']]},
-ru:{devLab:"Ваше устройство в автомобиле",devSame:"Webfleet или TomTom: управление одинаковое.",dayLab:"Каждый рабочий день нажимайте на устройстве:",day:[["Начать", "перед первой поездкой"], ["Перерыв", "между двумя поездками"], ["Начать", "когда начинается следующая поездка"], ["Закончить", "после последней поездки"]],daySay:"Каждый рабочий день на устройстве: перед первой поездкой нажмите «Начать». Между двумя поездками нажмите «Перерыв». Когда начинается следующая поездка, снова нажмите «Начать». После последней поездки нажмите «Закончить».",own:"каждый со своими правами или брелоком",allN:n=>`Все ${n} ${n<5?'шага':'шагов'} подряд`,dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язык',pickLead:'Нажмите на свой язык.',title:'Учёт рабочего времени',lead:"Как правильно отмечать рабочее время на устройстве в автомобиле. Ваша зарплата рассчитывается по этому времени.",
+ru:{helpHome:"Что-то не получилось?",multi:"Только если поездок несколько",devLab:"Ваше устройство в автомобиле",devSame:"Webfleet или TomTom: управление одинаковое.",dayLab:"Каждый рабочий день нажимайте на устройстве:",day:[["Начать", "перед первой поездкой"], ["Перерыв", "между двумя поездками"], ["Начать", "когда начинается следующая поездка"], ["Закончить", "после последней поездки"]],daySay:"Каждый рабочий день на устройстве: перед первой поездкой нажмите «Начать». Только если у вас несколько поездок: между двумя поездками нажмите «Перерыв», а когда начинается следующая поездка, снова нажмите «Начать». После последней поездки нажмите «Закончить».",own:"каждый со своими правами или брелоком",allN:n=>`Все ${n} ${n<5?'шага':'шагов'} подряд`,dir:'ltr',name:'Русский',de:'Russisch',pick:'Выберите язык',pickLead:'Нажмите на свой язык.',title:'Учёт рабочего времени',lead:"Как правильно отмечать рабочее время на устройстве в автомобиле. Ваша зарплата рассчитывается по этому времени.",
  remind:['Каждый день: перед первой поездкой <kbd>▶</kbd> Начать, после последней поездки <kbd>■</kbd> Закончить.','Каждый день: перед первой поездкой нажмите Начать, после последней поездки нажмите Закончить.'],
  part1:'Часть 1 · Вход в автомобиле',part2:'Часть 2 · Учёт рабочего времени',onlyDrv:'Только водители',allP:'Водители и сопровождающие',
  lang:'Язык',home:'Обзор',back:'Назад',next:'Далее',fin:'Готово',read:'Прочитать вслух',again:'Посмотреть ещё раз',step:(n,m)=>`Шаг ${n} из ${m}`,
@@ -427,7 +453,7 @@ ru:{devLab:"Ваше устройство в автомобиле",devSame:"Webf
   stat:['Нажмите <kbd>MEIN STATUS</kbd>.','Нажмите кнопку Мой статус.'],
   stat2:['Устройство показывает ваш статус.','Устройство показывает ваш статус: время идёт, перерыв или конец рабочего дня.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd> (водитель)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (рабочее время)',btns:'кнопки <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> и <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (пожалуйста, отсканируйте ID)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> или <kbd>FREIZEIT</kbd>'},
- noTick:'Не видно галочки?',
+ noTick:'Это сообщение не появилось?',
  err:[{no:'Забыли начать',yes:'Перед первой поездкой всегда <kbd>▶</kbd> Начать.',why:'Без «Начать» рабочее время не записывается.',say:'Ошибка: забыли начать. Правильно: перед первой поездкой всегда нажимайте Начать. Без этого рабочее время не записывается.'},
   {no:'Забыли закончить',yes:'После последней поездки всегда <kbd>■</kbd> Закончить.',why:'Иначе время идёт всю ночь.',say:'Ошибка: забыли закончить. Правильно: после последней поездки всегда нажимайте Закончить. Иначе время идёт всю ночь.'},
   {no:'Нажали «Перерыв» вместо «Закончить»',yes:'<kbd>❚❚</kbd> Перерыв только между поездками. После последней поездки: <kbd>■</kbd> Закончить.',why:'Перерыв — это не конец рабочего дня.',say:'Ошибка: нажали Перерыв вместо Закончить. Правильно: перерыв только между поездками. После последней поездки нажмите Закончить. Перерыв — это не конец рабочего дня.'},
@@ -440,7 +466,7 @@ ru:{devLab:"Ваше устройство в автомобиле",devSame:"Webf
  open:'Показать',
  g:{FAHRER:'водитель',ARBEITSZEITEN:'рабочее время','SIE SIND ANGEMELDET':'вы вошли в систему','ARBEIT BEGONNEN':'работа начата','ARBEIT UNTERBROCHEN':'работа прервана','ARBEIT BEENDET':'работа закончена',play:'Начать',pause:'Перерыв',stop:'Закончить'},
  st:[['ARBEIT','время идёт'],['PAUSE','перерыв'],['FREIZEIT','конец рабочего дня']]},
-tr:{devLab:"Araçtaki cihazınız",devSame:"Webfleet veya TomTom: kullanımı aynıdır.",dayLab:"Her iş günü cihazda şu tuşlara basın:",day:[["Başla", "ilk seferden önce"], ["Mola", "iki sefer arasında"], ["Başla", "sonraki sefer başlarken"], ["Bitir", "son seferden sonra"]],daySay:"Her iş günü cihazda: ilk seferden önce Başla tuşuna basın. İki sefer arasında Mola tuşuna basın. Sonraki sefer başlarken tekrar Başla tuşuna basın. Son seferden sonra Bitir tuşuna basın.",own:"herkes kendi ehliyeti veya anahtarlığıyla",allN:n=>`${n} adımın hepsini oynat`,dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen dilinize dokunun.',title:'Çalışma saatini kaydetme',lead:"Araçtaki cihazda çalışma saatinizi böyle doğru kaydedersiniz. Maaşınız bu saatlere göre hesaplanır.",
+tr:{helpHome:"Bir şey ters mi gitti?",multi:"Sadece birden fazla seferde",devLab:"Araçtaki cihazınız",devSame:"Webfleet veya TomTom: kullanımı aynıdır.",dayLab:"Her iş günü cihazda şu tuşlara basın:",day:[["Başla", "ilk seferden önce"], ["Mola", "iki sefer arasında"], ["Başla", "sonraki sefer başlarken"], ["Bitir", "son seferden sonra"]],daySay:"Her iş günü cihazda: ilk seferden önce Başla tuşuna basın. Sadece birden fazla seferiniz varsa: iki sefer arasında Mola tuşuna, sonraki sefer başlarken tekrar Başla tuşuna basın. Son seferden sonra Bitir tuşuna basın.",own:"herkes kendi ehliyeti veya anahtarlığıyla",allN:n=>`${n} adımın hepsini oynat`,dir:'ltr',name:'Türkçe',de:'Türkisch',pick:'Dil seçin',pickLead:'Lütfen dilinize dokunun.',title:'Çalışma saatini kaydetme',lead:"Araçtaki cihazda çalışma saatinizi böyle doğru kaydedersiniz. Maaşınız bu saatlere göre hesaplanır.",
  remind:['Her gün: ilk seferden önce <kbd>▶</kbd> Başla, son seferden sonra <kbd>■</kbd> Bitir.','Her gün: ilk seferden önce Başla, son seferden sonra Bitir tuşuna basın.'],
  part1:'Bölüm 1 · Araçta giriş yapma',part2:'Bölüm 2 · Çalışma saatini kaydetme',onlyDrv:'Sadece sürücüler',allP:'Sürücüler ve refakatçiler',
  lang:'Dil',home:'Genel bakış',back:'Geri',next:'İleri',fin:'Bitti',read:'Sesli oku',again:'Tekrar izle',step:(n,m)=>`Adım ${n} / ${m}`,
@@ -456,7 +482,7 @@ tr:{devLab:"Araçtaki cihazınız",devSame:"Webfleet veya TomTom: kullanımı ay
   stat:['<kbd>MEIN STATUS</kbd> tuşuna dokunun.','Durumum tuşuna dokunun.'],
   stat2:['Cihaz durumunuzu gösterir.','Cihaz durumunuzu gösterir: süre işliyor, mola veya mesai bitti.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd> (sürücü)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (çalışma saatleri)',btns:'<kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> tuşları ve <kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (lütfen kimliğinizi okutun)',statl:'<kbd>ARBEIT</kbd>, <kbd>PAUSE</kbd> veya <kbd>FREIZEIT</kbd>'},
- noTick:'Onay işareti ✓ görünmüyor mu?',
+ noTick:'Bu mesaj görünmüyor mu?',
  err:[{no:'Başlamayı unutmak',yes:'İlk seferden önce her zaman <kbd>▶</kbd> Başla.',why:'Başla olmadan çalışma süresi kaydedilmez.',say:'Hata: başlamayı unutmak. Doğrusu: ilk seferden önce her zaman Başla tuşuna basın. Başla olmadan çalışma süresi kaydedilmez.'},
   {no:'Bitirmeyi unutmak',yes:'Son seferden sonra her zaman <kbd>■</kbd> Bitir.',why:'Yoksa süre bütün gece işlemeye devam eder.',say:'Hata: bitirmeyi unutmak. Doğrusu: son seferden sonra her zaman Bitir tuşuna basın. Yoksa süre bütün gece işlemeye devam eder.'},
   {no:'Bitir yerine Mola tuşuna basmak',yes:'<kbd>❚❚</kbd> Mola sadece seferler arasında. Son seferden sonra: <kbd>■</kbd> Bitir.',why:'Mola, mesainin bitişi değildir.',say:'Hata: Bitir yerine Mola tuşuna basmak. Doğrusu: Mola sadece seferler arasında. Son seferden sonra Bitir tuşuna basın. Mola, mesainin bitişi değildir.'},
@@ -469,7 +495,7 @@ tr:{devLab:"Araçtaki cihazınız",devSame:"Webfleet veya TomTom: kullanımı ay
  open:'Göster',
  g:{FAHRER:'sürücü',ARBEITSZEITEN:'çalışma saatleri','SIE SIND ANGEMELDET':'giriş yaptınız','ARBEIT BEGONNEN':'iş başladı','ARBEIT UNTERBROCHEN':'iş durduruldu','ARBEIT BEENDET':'iş bitti',play:'Başla',pause:'Mola',stop:'Bitir'},
  st:[['ARBEIT','süre işliyor'],['PAUSE','mola'],['FREIZEIT','mesai bitti']]},
-ar:{devLab:"جهازك في المركبة",devSame:"Webfleet أو TomTom: طريقة الاستخدام واحدة.",dayLab:"في كل يوم عمل اضغط على الجهاز على:",day:[["بدء", "قبل الرحلة الأولى"], ["استراحة", "بين رحلتين"], ["بدء", "عند بدء الرحلة التالية"], ["إنهاء", "بعد الرحلة الأخيرة"]],daySay:"في كل يوم عمل على الجهاز: قبل الرحلة الأولى اضغط على بدء. بين رحلتين اضغط على استراحة. عند بدء الرحلة التالية اضغط على بدء مرة أخرى. بعد الرحلة الأخيرة اضغط على إنهاء.",own:"كلٌّ برخصته أو ميداليته الخاصة",allN:n=>`تشغيل كل الخطوات (${n})`,dir:'rtl',name:'العربية',de:'Arabisch',pick:'اختر اللغة',pickLead:'يرجى الضغط على لغتك.',title:'تسجيل وقت العمل',lead:"هكذا تسجّل وقت عملك بشكل صحيح على الجهاز في المركبة. يُحسب راتبك حسب هذه الأوقات.",
+ar:{helpHome:"هل حدثت مشكلة؟",multi:"فقط عند وجود عدة رحلات",devLab:"جهازك في المركبة",devSame:"Webfleet أو TomTom: طريقة الاستخدام واحدة.",dayLab:"في كل يوم عمل اضغط على الجهاز على:",day:[["بدء", "قبل الرحلة الأولى"], ["استراحة", "بين رحلتين"], ["بدء", "عند بدء الرحلة التالية"], ["إنهاء", "بعد الرحلة الأخيرة"]],daySay:"في كل يوم عمل على الجهاز: قبل الرحلة الأولى اضغط على بدء. فقط إذا كانت لديك عدة رحلات: بين رحلتين اضغط على استراحة، وعند بدء الرحلة التالية اضغط على بدء مرة أخرى. بعد الرحلة الأخيرة اضغط على إنهاء.",own:"كلٌّ برخصته أو ميداليته الخاصة",allN:n=>`تشغيل كل الخطوات (${n})`,dir:'rtl',name:'العربية',de:'Arabisch',pick:'اختر اللغة',pickLead:'يرجى الضغط على لغتك.',title:'تسجيل وقت العمل',lead:"هكذا تسجّل وقت عملك بشكل صحيح على الجهاز في المركبة. يُحسب راتبك حسب هذه الأوقات.",
  remind:['كل يوم: قبل الرحلة الأولى <kbd>▶</kbd> بدء، وبعد الرحلة الأخيرة <kbd>■</kbd> إنهاء.','كل يوم: قبل الرحلة الأولى اضغط على بدء، وبعد الرحلة الأخيرة اضغط على إنهاء.'],
  part1:'الجزء 1 · تسجيل الدخول في المركبة',part2:'الجزء 2 · تسجيل وقت العمل',onlyDrv:'للسائقين فقط',allP:'السائقون والمرافقون',
  lang:'اللغة',home:'نظرة عامة',back:'رجوع',next:'التالي',fin:'تم',read:'استمع',again:'شاهد مرة أخرى',step:(n,m)=>`الخطوة ${n} من ${m}`,
@@ -485,7 +511,7 @@ ar:{devLab:"جهازك في المركبة",devSame:"Webfleet أو TomTom: طر�
   stat:['اضغط على <kbd>MEIN STATUS</kbd>.','اضغط على زر حالتي.'],
   stat2:['يعرض الجهاز حالتك.','يعرض الجهاز حالتك: الوقت يُحتسب، أو استراحة، أو انتهاء الدوام.']},
  aft:{menuDrv:'<kbd>FAHRER</kbd> (سائق)',menuAz:'<kbd>ARBEITSZEITEN</kbd> (أوقات العمل)',btns:'الأزرار <kbd>▶</kbd> <kbd>❚❚</kbd> <kbd>■</kbd> و<kbd>MEIN STATUS</kbd>',scan:'<kbd>BITTE SCANNEN SIE IHRE ID</kbd> (يرجى مسح بطاقتك)',statl:'<kbd>ARBEIT</kbd> أو <kbd>PAUSE</kbd> أو <kbd>FREIZEIT</kbd>'},
- noTick:'لا تظهر علامة ✓؟',
+ noTick:'لا تظهر هذه الرسالة؟',
  err:[{no:'نسيان البدء',yes:'قبل الرحلة الأولى دائمًا <kbd>▶</kbd> بدء.',why:'بدون البدء لا يُسجَّل وقت العمل.',say:'خطأ: نسيان البدء. الصحيح: قبل الرحلة الأولى اضغط دائمًا على بدء. بدون ذلك لا يُسجَّل وقت العمل.'},
   {no:'نسيان الإنهاء',yes:'بعد الرحلة الأخيرة دائمًا <kbd>■</kbd> إنهاء.',why:'وإلا يستمر احتساب الوقت طوال الليل.',say:'خطأ: نسيان الإنهاء. الصحيح: بعد الرحلة الأخيرة اضغط دائمًا على إنهاء. وإلا يستمر احتساب الوقت طوال الليل.'},
   {no:'الضغط على استراحة بدل إنهاء',yes:'<kbd>❚❚</kbd> الاستراحة فقط بين الرحلات. بعد الرحلة الأخيرة: <kbd>■</kbd> إنهاء.',why:'الاستراحة ليست نهاية الدوام.',say:'خطأ: الضغط على استراحة بدل إنهاء. الصحيح: الاستراحة فقط بين الرحلات. بعد الرحلة الأخيرة اضغط على إنهاء. الاستراحة ليست نهاية الدوام.'},
@@ -557,7 +583,7 @@ function scrHTML(st){
   return `<div class="hd">HAUPTMENÜ</div><span class="ar l">◁</span><span class="ar r ${st.hl==='r'?'on':''}" data-k="r">▷</span><div data-k="c">${ic||'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#cfd5da"/></svg>'}</div><div class="lb">${st.item}</div>`}
  if(st.k==='az')return `<div class="hd">← ARBEITSZEITEN</div><div class="btns">${['play','pause','stop'].map(b=>`<span class="bt ${st.hl===b?'on':''}" style="--c:${BTN[b][1]}" data-k="${b}">${BTN[b][0]}</span>`).join('')}</div><div class="stbar ${st.hl==='status'?'on':''}" data-k="status">MEIN STATUS</div>`;
  if(st.k==='scan')return `<div class="hd">${st.hd}</div><div style="display:flex;align-items:center;gap:6%;width:90%;justify-content:center">${IDC.replace('<svg','<svg style="width:30%"')}<span class="lb" style="text-align:start">BITTE SCANNEN<br>SIE IHRE ID</span></div>`;
- if(st.k==='ok')return `<div class="ok" style="--c:${st.c}">✓</div><div class="lb">${st.txt}</div>`;
+ if(st.k==='ok')return `<div class="ok" style="--c:#8fb52b">✓</div><div class="lb">${st.txt}</div>`;
  if(st.k==='stat'){const c=['#2f7a4f','#b5701f','#a83232'];return `<div class="hd">← MEIN STATUS</div><div class="sts">${['ARBEIT','PAUSE','FREIZEIT'].map((w,j)=>`<span class="${st.on===j?'on':''}"><i class="dot" style="background:${c[j]}"></i>${w}</span>`).join('')}</div>`}
  return '';}
 /* plays the frames once, keeps the last picture, then offers "watch again" */
@@ -616,6 +642,12 @@ function bodyMax(Ln){const tx=document.querySelector('.txt'),tb=$('tb');if(!tx||
  for(const fk of ['login','start','pause','end','status'])F[fk].forEach((_,i)=>{d.innerHTML=stepBody(Ln,fk,i).body;h=Math.max(h,Math.ceil(d.getBoundingClientRect().height))});
  d.remove();bodyMaxC={k,h};return h}
 addEventListener('resize',()=>{const tb=$('tb');if(S.view==='flow'&&tb)tb.style.minHeight=bodyMax(L())+'px'});
+/* Kacheln: in jeder sichtbaren Reihe gleiche Höhe für Titel und Beschreibung, damit alles auf einer Linie steht */
+function evenRows(){const groups=[[...document.querySelectorAll('#main .task')],[...document.querySelectorAll('#main .ds')]];
+ for(const els of groups){els.forEach(e=>{e.querySelectorAll('b,small').forEach(x=>x.style.minHeight='')});
+  const rows={};els.forEach(e=>{const t=Math.round(e.getBoundingClientRect().top/8);(rows[t]=rows[t]||[]).push(e)});
+  Object.values(rows).forEach(r=>{for(const sel of ['b','small']){const xs=r.map(e=>e.querySelector(sel)).filter(Boolean);const h=Math.max(...xs.map(x=>x.getBoundingClientRect().height));xs.forEach(x=>x.style.minHeight=h+'px')}})}}
+addEventListener('resize',()=>{if(S.view==='home')evenRows()});
 function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de';document.documentElement.dir=L().dir;top();const m=$('main');
  if(S.view==='lang'){m.innerHTML=`<h1>${T.de.pick} · ${T.en.pick}</h1><p class="lead">${Object.keys(T).filter(k=>k!=='de'&&k!=='en').map(k=>`<span dir="${T[k].dir}" lang="${k}">${T[k].pick}</span>`).join(' · ')}</p><div class="langs">${Object.keys(T).map(k=>`<button type="button" class="lang" data-l="${k}"><span class="code" aria-hidden="true">${k.toUpperCase()}</span><span class="nm"><span dir="${T[k].dir}" lang="${k}">${T[k].name}</span><small>${T[k].de}</small></span></button>`).join('')}</div>`;
   m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;go('home')});return}
@@ -625,11 +657,12 @@ function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de'
   m.innerHTML=`<div class="hero"><div class="intro"><h1>${Ln.title}</h1><p class="lead">${Ln.lead}</p></div>
   <div class="devs"><b class="devlab">${esc(Ln.devLab)}</b><div class="ph"><figure><img src="dev_webfleet.jpg" alt="Webfleet" width="168" height="96"><figcaption>Webfleet</figcaption></figure><figure><img src="dev_tomtom.jpg" alt="TomTom" width="168" height="96"><figcaption>TomTom</figcaption></figure></div><small>${esc(Ln.devSame)}</small></div></div>
   <div class="day"><div class="dayhd"><b>${esc(Ln.dayLab)}</b><button type="button" class="icon-btn" id="rd-h" aria-label="${esc(Ln.read)}" title="${esc(Ln.read)}">${SPK}</button></div>
-  <ol class="dsteps">${Ln.day.map(([w,d],j)=>`<li style="--c:${COL[DK[j]]}"><span class="k">${ICON[DK[j]]}</span><span><b>${esc(w)}</b><small>${esc(d)}</small></span></li>`).join('')}</ol></div>
+  <div class="dsteps">${(()=>{const it=j=>`<div class="ds" style="--c:${COL[DK[j]]}"><span class="k">${ICON[DK[j]]}</span><span class="tx"><b>${esc(Ln.day[j][0])}</b><small>${esc(Ln.day[j][1])}</small></span></div>`;return `${it(0)}<div class="multi"><span class="mlab">${esc(Ln.multi)}</span>${it(1)}${it(2)}</div>${it(3)}`})()}</div></div>
   <div class="row2"><div><div class="part">${Ln.part1} <span class="badge">${Ln.onlyDrv}</span></div><div class="tasks">${tile(Ln,'login')}</div></div>
-  <div><div class="part">${esc(Ln.help)}</div><div class="tasks">${SHOW_FEHLER?tile(Ln,'fehler'):''}${tile(Ln,'faq')}</div></div></div>
+  <div><div class="part">${esc(Ln.helpHome)}</div><div class="tasks">${SHOW_FEHLER?tile(Ln,'fehler'):''}${tile(Ln,'faq')}</div></div></div>
   <div class="part">${Ln.part2} <span class="badge all">${Ln.allP}</span><span class="own">${esc(Ln.own)}</span></div><div class="tasks four">${['start','pause','end','status'].map(k=>tile(Ln,k)).join('')}</div>`;
   $('rd-h').onclick=()=>speak(Ln.daySay);
+  evenRows();
   m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>b.dataset.f==='faq'?go('faq'):go('flow',b.dataset.f));return}
  if(S.view==='faq'){
   m.innerHTML=`<h1>${Ln.tasks.faq[0]}</h1><div class="faq">${Ln.faq.map((f,j)=>`<div class="q"><b>${esc(f.q)}</b><p>${esc(f.a)}</p><div class="row">${f.call?callBtn(Ln):''}${f.go?`<button type="button" class="b small" data-go="${f.go}">${esc(Ln.open)}: ${esc(Ln.tasks[f.go][0])} ${Ln.dir==='rtl'?'←':'→'}</button>`:''}<button type="button" class="b small" data-say="${j}">${SPK}${Ln.read}</button></div></div>`).join('')}</div>`;
@@ -658,9 +691,7 @@ function render(){clearTimeout(timer);document.documentElement.lang=S.lang||'de'
 const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(S.view!=='lang'){S.lang=null;go('lang')}},600000)};
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,poke));
 poke();render();
-/* Bildschirm bleibt an, solange die Hilfe benutzt wird; auf der Sprachwahl (nach 10 Min.) darf er wieder ausgehen */
-let wl=null;async function keepAwake(){try{if(S.view!=='lang'&&document.visibilityState==='visible'&&'wakeLock' in navigator){if(!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}else if(wl){await wl.release();wl=null}}catch(e){wl=null}}
-const _render=render;render=function(){_render();keepAwake()};document.addEventListener('visibilitychange',keepAwake);
+/* Bildschirm: die Einstellung des Tablets entscheidet (kein Wach-Halten durch die Seite, Karla 18.12.) */
 /* offline: keeps the page and the voice files on the device after the first visit (works on a normal web address) */
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
